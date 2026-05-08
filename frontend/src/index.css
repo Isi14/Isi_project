@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #4F46E5;
+  --color-brand-hover: #4338CA;
+  --color-brand-muted: rgba(79, 70, 229, 0.08); /* 8% opacity for a more subtle look */
+  --color-brand-border: rgba(79, 70, 229, 0.15);
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif; /* Standardizing for a more professional look */
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-slate-900;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-2xl shadow-slate-200/50;
+  }
+  
+  .card-premium {
+    @apply bg-white rounded-xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand/10 focus:border-brand outline-none transition-all text-sm font-medium;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-brand text-white rounded-lg font-bold hover:bg-brand-hover active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-xl shadow-brand/20;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-lg font-bold hover:bg-slate-50 hover:text-slate-900 transition-all flex items-center justify-center gap-2;
+  }
+
+  .label-upper {
+    @apply text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block;
+  }
+}

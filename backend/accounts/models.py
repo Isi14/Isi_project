@@ -1,5 +1,15 @@
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import RegexValidator
 from django.db import models
+
+
+# Matric numbers (e.g. "RUN/CSC/20/1234") and emails are both used as usernames,
+# so the validator must permit "/".
+username_validator = RegexValidator(
+    regex=r'^[\w./@+\- ]+$',
+    message="Identifier may contain letters, digits, and / . @ + - _",
+)
+
 
 class User(AbstractUser):
     class Role(models.TextChoices):
@@ -8,10 +18,14 @@ class User(AbstractUser):
         ACADEMIC = 'ACADEMIC', 'Academic Supervisor'
         ADMIN = 'ADMIN', 'Admin'
 
-    # We use username as the universal login field (Matric No, Email, or ID)
-    # but we enforce roles to know who is logging in.
+    username = models.CharField(
+        max_length=150,
+        unique=True,
+        validators=[username_validator],
+        error_messages={'unique': "A user with that identifier already exists."},
+    )
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.STUDENT)
-    
+
     def __str__(self):
         return f"{self.username} - {self.role}"
 
@@ -34,7 +48,8 @@ class IndustrySupervisorProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='industry_profile')
     supervisor_id = models.CharField(max_length=100, unique=True, null=True, blank=True)
     company_name = models.CharField(max_length=255, null=True, blank=True)
-    
+    company_address = models.TextField(null=True, blank=True)
+
     def __str__(self):
         return self.user.username
 

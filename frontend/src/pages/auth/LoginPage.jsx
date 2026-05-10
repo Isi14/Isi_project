@@ -20,7 +20,7 @@ const RoleSelector = ({ activeRole, setRole }) => {
           type="button"
           onClick={() => setRole(role.id)}
           className={cn(
-            "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300",
+            "flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300",
             activeRole === role.id 
               ? "bg-white text-brand shadow-sm" 
               : "text-slate-500 hover:text-slate-700 hover:bg-white/50"
@@ -50,20 +50,25 @@ const LoginPage = () => {
     setError('');
 
     try {
-      const response = await authApi.login({ 
-        username: identifier, // MyTokenObtainPairView uses username as key
+      const response = await authApi.login({
+        username: identifier,
         password: password
       });
-      
+
       const { access, refresh, role: userRole, user: userData } = response.data;
-      
-      // Store tokens and user info
+
+      const expectedRole = { student: 'STUDENT', supervisor: 'ACADEMIC', industry: 'INDUSTRY' }[role];
+      if (userRole !== expectedRole) {
+        const labels = { STUDENT: 'Student', ACADEMIC: 'Supervisor', INDUSTRY: 'Industry' };
+        setError(`This account is registered as a ${labels[userRole] || 'different role'}. Please switch to the ${labels[userRole]} tab.`);
+        return;
+      }
+
       localStorage.setItem('access_token', access);
       localStorage.setItem('refresh_token', refresh);
       localStorage.setItem('user_role', userRole);
       localStorage.setItem('user', JSON.stringify(userData));
 
-      // Redirect based on role
       if (userRole === 'STUDENT') navigate('/student/dashboard');
       else if (userRole === 'ACADEMIC') navigate('/academic/dashboard');
       else if (userRole === 'INDUSTRY') navigate('/industry/dashboard');
@@ -93,7 +98,7 @@ const LoginPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white rounded-3xl shadow-2xl shadow-slate-200/50 border border-slate-100 overflow-hidden"
         >
-          <div className="p-8 md:p-12">
+          <div className="p-5 sm:p-8 md:p-12">
             <div className="text-center mb-8">
               <h2 className="text-2xl font-bold text-slate-900 mb-1">Universal Login</h2>
               <p className="text-slate-400 text-sm">Select your role to continue</p>

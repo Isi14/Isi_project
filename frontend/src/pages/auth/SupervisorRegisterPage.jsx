@@ -108,10 +108,10 @@ const SupervisorRegisterPage = () => {
         >
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#6200EE 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
 
-          <form onSubmit={handleSubmit} className="p-8 md:p-14 relative z-10">
+          <form onSubmit={handleSubmit} className="p-5 sm:p-8 md:p-14 relative z-10">
             <div className="mb-12">
               <div className="flex items-center justify-between mb-2">
-                <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight">Supervisor Registration</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Supervisor Registration</h2>
                 <FeatureBadge label="Institution Access" />
               </div>
               <p className="text-slate-500 text-lg">Register as an academic supervisor to monitor and assess student performance.</p>

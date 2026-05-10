@@ -48,25 +48,27 @@ class IndustrySupervisorRegistrationSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(write_only=True)
     password = serializers.CharField(write_only=True, style={'input_type': 'password'})
     full_name = serializers.CharField(write_only=True)
-    supervisor_id = serializers.CharField(write_only=True, required=False)
+    supervisor_id = serializers.CharField(write_only=True, required=False, allow_blank=True)
     company_name = serializers.CharField(write_only=True)
+    company_address = serializers.CharField(write_only=True, required=False, allow_blank=True)
 
     class Meta:
         model = User
-        fields = ['email', 'password', 'full_name', 'supervisor_id', 'company_name']
+        fields = ['email', 'password', 'full_name', 'supervisor_id', 'company_name', 'company_address']
 
     def create(self, validated_data):
         user = User.objects.create_user(
             username=validated_data['email'],
             email=validated_data['email'],
             password=validated_data['password'],
-            first_name=validated_data['full_name'], # Using first_name to store full name for now
+            first_name=validated_data['full_name'],
             role=User.Role.INDUSTRY
         )
         IndustrySupervisorProfile.objects.create(
             user=user,
-            supervisor_id=validated_data.get('supervisor_id', ''),
-            company_name=validated_data['company_name']
+            supervisor_id=validated_data.get('supervisor_id') or '',
+            company_name=validated_data['company_name'],
+            company_address=validated_data.get('company_address') or '',
         )
         return user
 
@@ -118,7 +120,7 @@ class StudentSummarySerializer(serializers.ModelSerializer):
 class IndustrySupervisorProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = IndustrySupervisorProfile
-        fields = ['company_name', 'supervisor_id']
+        fields = ['company_name', 'supervisor_id', 'company_address']
 
 class AcademicSupervisorProfileSerializer(serializers.ModelSerializer):
     class Meta:

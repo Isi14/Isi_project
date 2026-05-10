@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import GradingModal from './GradingModal';
 
 const AcademicMetric = ({ title, value, detail, color, icon: Icon, isLoading }) => (
   <div className="bg-white rounded-2xl p-7 border border-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group">
@@ -40,12 +41,13 @@ const AcademicMetric = ({ title, value, detail, color, icon: Icon, isLoading }) 
   </div>
 );
 
-const StudentActivityCard = ({ name, matric, week, progress, status, statusColor, lastLog, placement, idx }) => (
-  <motion.div 
+const StudentActivityCard = ({ name, matric, week, progress, status, statusColor, lastLog, placement, idx, onGrade }) => (
+  <motion.div
     initial={{ opacity: 0, x: -10 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ delay: idx * 0.05 }}
-    className="bg-white rounded-2xl p-6 border border-slate-200/60 transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-slate-200/40 group relative cursor-pointer"
+    onClick={onGrade}
+    className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/60 transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-slate-200/40 group relative cursor-pointer"
   >
      <div className="flex items-start gap-6 pb-6 border-b border-slate-50">
         <div className="relative shrink-0 pt-0.5">
@@ -98,6 +100,7 @@ const StudentActivityCard = ({ name, matric, week, progress, status, statusColor
 
 const AcademicDashboard = () => {
   const [activeTab, setActiveTab] = useState('Needs Review');
+  const [gradingTarget, setGradingTarget] = useState(null);
   
   const { data: stats, isLoading: statsLoading } = useQuery({
     queryKey: ['academic-stats'],
@@ -172,14 +175,15 @@ const AcademicDashboard = () => {
                </div>
             ) : filteredSummaries?.length > 0 ? (
                filteredSummaries.map((s, idx) => (
-                  <StudentActivityCard 
-                    key={s.id} 
+                  <StudentActivityCard
+                    key={s.id}
                     name={s.student_name}
                     matric={s.student_matric}
                     week={s.week_number}
-                    progress={Math.floor((s.week_number / 24) * 100)} // Mock progress based on weeks
+                    progress={Math.floor((s.week_number / 24) * 100)}
                     placement={s.student_course}
-                    idx={idx} 
+                    idx={idx}
+                    onGrade={() => setGradingTarget(s)}
                   />
                ))
             ) : (
@@ -190,6 +194,8 @@ const AcademicDashboard = () => {
             )}
          </div>
       </section>
+
+      <GradingModal isOpen={!!gradingTarget} target={gradingTarget} onClose={() => setGradingTarget(null)} />
     </div>
   );
 };

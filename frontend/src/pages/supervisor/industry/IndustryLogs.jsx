@@ -27,7 +27,7 @@ const LogReviewCard = ({ studentName, date, content, status, idx, onEndorse }) =
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: idx * 0.05 }}
-      className="bg-white rounded-[2.5rem] p-8 border border-slate-200/60 transition-all hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-500/5 group overflow-hidden"
+      className="bg-white rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 border border-slate-200/60 transition-all hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-500/5 group overflow-hidden"
     >
        <div className="flex flex-col md:flex-row md:items-start gap-10">
           <div className="flex flex-col items-center justify-center w-20 h-20 bg-slate-50 text-slate-400 rounded-3xl group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0 border border-slate-100 shadow-inner">
@@ -110,19 +110,19 @@ const IndustryLogs = () => {
   const filters = ['Pending', 'All Sessions', 'Urgent Alerts'];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-12 pb-24 px-4 sm:px-0">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-8 py-4">
-         <div className="space-y-4 text-center md:text-left">
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight antialiased uppercase">Industrial Ledger</h2>
+    <div className="max-w-4xl mx-auto space-y-10 pb-32 px-2 sm:px-0">
+      <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 py-2">
+         <div className="space-y-3 text-center md:text-left">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight antialiased uppercase">Industrial Ledger</h2>
             <p className="text-slate-400 text-xs font-black uppercase tracking-[0.3em] opacity-80 antialiased leading-none">Journal Verification Engine</p>
          </div>
-         <div className="flex items-center justify-center gap-3 p-1.5 bg-slate-100/50 rounded-2xl border border-slate-100">
+         <div className="flex items-center gap-2 p-1.5 bg-slate-100/50 rounded-2xl border border-slate-100 overflow-x-auto">
             {filters.map(f => (
                <button 
                  key={f}
                  onClick={() => setActiveFilter(f)}
                  className={cn(
-                   "px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all antialiased",
+                   "px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all antialiased whitespace-nowrap shrink-0",
                    activeFilter === f ? "bg-white text-indigo-600 shadow-xl shadow-indigo-600/5 border border-indigo-100" : "text-slate-400 hover:text-slate-600"
                  )}
                >

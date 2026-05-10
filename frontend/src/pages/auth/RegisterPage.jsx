@@ -137,10 +137,10 @@ const RegisterPage = () => {
         >
           <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#6200EE 1px, transparent 1px)', backgroundSize: '32px 32px' }}></div>
 
-          <form className="p-8 md:p-14 relative z-10" onSubmit={handleSubmit}>
+          <form className="p-5 sm:p-8 md:p-14 relative z-10" onSubmit={handleSubmit}>
             <div className="mb-10 text-center md:text-left">
               <div className="flex items-center justify-center md:justify-between mb-4">
-                <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Create Student Account</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Create Student Account</h2>
                 <div className="hidden md:block"><FeatureBadge label={`${Math.round(progress)}% Complete`} /></div>
               </div>
               <p className="text-slate-500 text-lg">Track your industrial experience progress and stay connected with supervisors.</p>

@@ -86,7 +86,7 @@ const AcademicLayout = () => {
 
       {/* CONTENT HUB */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-xl border-b border-slate-200/60 h-20 flex items-center justify-between px-8 md:px-12">
+        <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-xl border-b border-slate-200/60 h-20 flex items-center justify-between px-4 sm:px-6 md:px-12">
           <div className="lg:hidden flex items-center gap-3">
             <div className="w-9 h-9 bg-indigo-600 text-white rounded-lg flex items-center justify-center">
                <BookOpen className="w-4.5 h-4.5" />
@@ -114,28 +114,28 @@ const AcademicLayout = () => {
           </div>
         </header>
 
-        <main className="flex-1 p-8 md:p-12 overflow-y-auto">
+        <main className="flex-1 p-4 sm:p-6 md:p-10 lg:p-12 overflow-y-auto">
            <div className="max-w-6xl mx-auto pb-24 lg:pb-0">
               <Outlet />
            </div>
         </main>
 
         {/* MOBILE FOOTER NAV */}
-        <nav className="lg:hidden fixed bottom-6 left-6 right-6 z-40 px-6 py-4 bg-white border border-slate-200 rounded-[2.2rem] shadow-2xl ring-4 ring-black/5">
-          <div className="flex items-center justify-between">
+        <nav className="lg:hidden fixed bottom-4 left-4 right-4 z-40 px-2 py-2.5 bg-white border border-slate-200 rounded-[2rem] shadow-2xl ring-4 ring-black/5">
+          <div className="flex items-center justify-around gap-1">
             {navItems.map((item, idx) => {
                const isActive = location.pathname === item.path;
                return (
-                 <NavLink 
+                 <NavLink
                     key={idx}
                     to={item.path}
                     className={cn(
-                      "p-3.5 transition-all duration-300 rounded-2xl relative flex flex-col items-center gap-1.5 overflow-hidden",
-                      isActive ? "bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 scale-105" : "text-slate-400"
+                      "p-2.5 transition-all duration-300 rounded-2xl relative flex items-center overflow-hidden",
+                      isActive ? "bg-indigo-600 text-white shadow-xl shadow-indigo-600/30" : "text-slate-400"
                     )}
                  >
-                    <item.icon className="w-5.5 h-5.5" />
-                    {isActive && <motion.div layoutId="academic-nav-blob" className="absolute -bottom-1 w-2 h-2 bg-white rounded-full" />}
+                    <item.icon className="w-5 h-5" />
+                    {isActive && <motion.div layoutId="academic-nav-blob" className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-white rounded-full" />}
                  </NavLink>
                );
             })}

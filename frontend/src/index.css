@@ -1,13 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #4F46E5;
-  --color-brand-hover: #4338CA;
-  --color-brand-muted: rgba(79, 70, 229, 0.08); /* 8% opacity for a more subtle look */
-  --color-brand-border: rgba(79, 70, 229, 0.15);
-  
+  --color-brand: #0F2A47;
+  --color-brand-hover: #0A1F36;
+  --color-brand-muted: rgba(15, 42, 71, 0.06);
+  --color-brand-border: rgba(15, 42, 71, 0.14);
+  --color-accent: #C2A355;
+  --color-accent-hover: #A88A40;
+  --color-accent-muted: rgba(194, 163, 85, 0.10);
+
+  /* Re-skin every existing `indigo-*` usage into a navy palette so the entire
+     app inherits the new brand without touching class names. */
+  --color-indigo-50:  #EFF3F8;
+  --color-indigo-100: #DCE5EE;
+  --color-indigo-200: #B7C6D7;
+  --color-indigo-300: #8FA5BC;
+  --color-indigo-400: #5F7894;
+  --color-indigo-500: #34547A;
+  --color-indigo-600: #0F2A47;
+  --color-indigo-700: #0B2138;
+  --color-indigo-800: #08182A;
+  --color-indigo-900: #050F1C;
+
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Inter', system-ui, -apple-system, sans-serif; /* Standardizing for a more professional look */
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {

@@ -1,25 +1,63 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Settings, User, GraduationCap, Building2, Mail, Lock, Bell, LogOut,
   HelpCircle, ChevronRight, Camera, ShieldCheck, Hash, BookOpen,
+  Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Avatar from '@/components/Avatar';
+import api from '@/lib/api';
 
-const ProfileHeader = ({ user, profile }) => (
+const ProfileHeader = ({ user, profile, onImageUploaded }) => {
+  const fileRef = useRef(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+
+  const upload = async (file) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { setError('Image must be smaller than 5MB.'); return; }
+    setError('');
+    setUploading(true);
+    try {
+      const data = new FormData();
+      data.append('profile_image', file);
+      const response = await api.post('/auth/me/profile-image/', data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      const stored = JSON.parse(localStorage.getItem('user') || '{}');
+      localStorage.setItem('user', JSON.stringify({ ...stored, ...response.data }));
+      onImageUploaded?.(response.data);
+    } catch (err) {
+      console.error(err);
+      setError(err.response?.data?.detail || 'Upload failed.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
   <div className="bg-slate-900 rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden mb-12">
-    <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-[80px] -mr-32 -mt-32" />
+    <div className="absolute top-0 right-0 w-64 h-64 bg-brand/30 rounded-full blur-[80px] -mr-32 -mt-32" />
     <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-10">
       <div className="relative shrink-0">
-        <div className="w-28 h-28 sm:w-40 sm:h-40 rounded-[2rem] p-1.5 bg-gradient-to-tr from-indigo-500 to-indigo-300 shadow-2xl shadow-indigo-900/50">
-          <img
-            src={`https://api.dicebear.com/7.x/initials/svg?seed=${user.full_name || user.username || 'Academic'}`}
-            className="w-full h-full rounded-[1.8rem] object-cover bg-white shadow-inner"
-            alt="Profile"
-          />
+        <div className="w-28 h-28 sm:w-40 sm:h-40 rounded-[2rem] p-1.5 bg-gradient-to-tr from-[#C2A355] to-[#3B5067] shadow-2xl shadow-black/40">
+          <div className="w-full h-full rounded-[1.6rem] overflow-hidden bg-white shadow-inner">
+            <Avatar
+              src={profile?.profile_image}
+              name={user.full_name || user.username || 'Academic'}
+              rounded="rounded-[1.6rem]"
+              size="xl"
+            />
+          </div>
         </div>
-        <button className="absolute -bottom-2 -right-2 p-3 bg-white text-slate-900 rounded-xl shadow-xl hover:scale-110 active:scale-95 transition-all ring-8 ring-slate-900">
-          <Camera className="w-5 h-5" />
+        <button
+          onClick={() => fileRef.current?.click()}
+          disabled={uploading}
+          className="absolute -bottom-2 -right-2 p-3 bg-white text-slate-900 rounded-xl shadow-xl hover:scale-110 active:scale-95 transition-all ring-8 ring-slate-900 disabled:opacity-60"
+        >
+          {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Camera className="w-5 h-5" />}
         </button>
+        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => upload(e.target.files?.[0])} />
       </div>
 
       <div className="text-center md:text-left space-y-3 flex-1 min-w-0">
@@ -42,10 +80,12 @@ const ProfileHeader = ({ user, profile }) => (
             </div>
           )}
         </div>
+        {error && <p className="text-xs font-bold text-rose-300">{error}</p>}
       </div>
     </div>
   </div>
-);
+  );
+};
 
 const InfoSection = ({ title, children }) => (
   <div className="space-y-6">
@@ -97,7 +137,7 @@ const SettingItem = ({ icon: Icon, title, isDanger, onClick }) => (
 );
 
 const AcademicProfile = () => {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || '{}'));
   const profile = user.academic_profile || {};
 
   const handleLogout = () => {
@@ -117,7 +157,7 @@ const AcademicProfile = () => {
         </button>
       </header>
 
-      <ProfileHeader user={user} profile={profile} />
+      <ProfileHeader user={user} profile={profile} onImageUploaded={(data) => setUser((u) => ({ ...u, ...data }))} />
 
       <InfoSection title="Faculty Affiliation">
         <DetailCard icon={BookOpen} label="Institution" title={profile.institution || 'Not set'} desc="University" />

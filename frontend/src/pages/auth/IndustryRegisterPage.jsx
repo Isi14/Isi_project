@@ -59,7 +59,7 @@ const IndustryRegisterPage = () => {
     setError('');
 
     try {
-      await authApi.registerIndustry({
+      const response = await authApi.registerIndustry({
         company_name: formData.company_name,
         email: formData.email,
         full_name: formData.full_name,
@@ -67,9 +67,14 @@ const IndustryRegisterPage = () => {
         password: formData.password
       });
 
-      navigate('/auth/login', { 
-        state: { message: 'Industry Registration successful! Please login with your email.' } 
-      });
+      const { access, refresh, role: userRole, user: userData } = response.data;
+      
+      localStorage.setItem('access_token', access);
+      localStorage.setItem('refresh_token', refresh);
+      localStorage.setItem('user_role', userRole);
+      localStorage.setItem('user', JSON.stringify(userData));
+
+      navigate('/industry/dashboard');
     } catch (err) {
       console.error(err);
       const data = err.response?.data;

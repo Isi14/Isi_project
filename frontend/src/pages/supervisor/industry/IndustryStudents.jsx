@@ -6,6 +6,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import Avatar from '@/components/Avatar';
 import AddInternModal from './AddInternModal';
 
 const StudentRow = ({ student, idx }) => {
@@ -28,8 +29,8 @@ const StudentRow = ({ student, idx }) => {
     >
       <td className="py-5 px-4">
         <div className="flex items-center gap-4">
-          <div className="w-10 h-10 bg-slate-100 rounded-lg overflow-hidden group-hover:scale-105 transition-transform">
-            <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${student.full_name}&backgroundColor=b6e3f4`} alt={student.full_name} />
+          <div className="w-10 h-10 rounded-lg overflow-hidden group-hover:scale-105 transition-transform border border-slate-100">
+            <Avatar src={student.profile_image} name={student.full_name} rounded="rounded-lg" size="sm" />
           </div>
           <div>
             <p className="text-sm font-black text-slate-900 antialiased leading-none mb-1">{student.full_name}</p>

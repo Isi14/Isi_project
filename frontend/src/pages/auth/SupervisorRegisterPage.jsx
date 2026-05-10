@@ -59,7 +59,7 @@ const SupervisorRegisterPage = () => {
     setError('');
 
     try {
-      await authApi.registerAcademic({
+      const response = await authApi.registerAcademic({
         full_name: formData.full_name,
         institutional_id: formData.institutional_id,
         email: formData.email,
@@ -68,9 +68,14 @@ const SupervisorRegisterPage = () => {
         password: formData.password
       });
 
-      navigate('/auth/login', { 
-        state: { message: 'Academic Registration successful! Your account is pending verification.' } 
-      });
+      const { access, refresh, role: userRole, user: userData } = response.data;
+      
+      localStorage.setItem('access_token', access);
+      localStorage.setItem('refresh_token', refresh);
+      localStorage.setItem('user_role', userRole);
+      localStorage.setItem('user', JSON.stringify(userData));
+
+      navigate('/academic/dashboard');
     } catch (err) {
       console.error(err);
       const data = err.response?.data;

@@ -1,53 +1,92 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Settings, User, GraduationCap, Building2, MapPin, 
-  Mail, Edit3, Lock, Bell, History, ArrowRight,
-  LogOut, ShieldAlert, Award, Briefcase, HelpCircle,
+import React, { useRef, useState } from 'react';
+import {
+  Settings, User, GraduationCap, Building2, MapPin,
+  Mail, Lock, Bell, LogOut, Briefcase, HelpCircle,
   ChevronRight, Camera, LayoutGrid, ShieldCheck,
-  Building
+  Building, Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+import Avatar from '@/components/Avatar';
+import api from '@/lib/api';
 
-const ProfileHeader = ({ user, studentProfile }) => (
-  <div className="bg-slate-900 rounded-[2.5rem] p-10 text-white relative overflow-hidden group mb-12">
-    <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-[80px] -mr-32 -mt-32 transition-all duration-700" />
-    <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
-       <div className="relative shrink-0">
-          <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2rem] p-1.5 bg-gradient-to-tr from-indigo-500 to-indigo-300 shadow-2xl shadow-indigo-900/50">
-             <img 
-               src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.full_name || user.username || 'Student'}&backgroundColor=b6e3f4`} 
-               className="w-full h-full rounded-[1.8rem] object-cover bg-white shadow-inner" 
-               alt="Profile"
-             />
+const ProfileHeader = ({ user, studentProfile, onImageUploaded }) => {
+  const fileRef = useRef(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+
+  const upload = async (file) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image must be smaller than 5MB.');
+      return;
+    }
+    setError('');
+    setUploading(true);
+    try {
+      const data = new FormData();
+      data.append('profile_image', file);
+      const response = await api.post('/auth/me/profile-image/', data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      const updated = response.data;
+      const stored = JSON.parse(localStorage.getItem('user') || '{}');
+      localStorage.setItem('user', JSON.stringify({ ...stored, ...updated }));
+      onImageUploaded?.(updated);
+    } catch (err) {
+      console.error(err);
+      setError(err.response?.data?.detail || 'Upload failed.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="bg-slate-900 rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden mb-12">
+      <div className="absolute top-0 right-0 w-64 h-64 bg-brand/30 rounded-full blur-[80px] -mr-32 -mt-32" />
+      <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-10">
+        <div className="relative shrink-0">
+          <div className="w-28 h-28 sm:w-40 sm:h-40 rounded-[2rem] p-1.5 bg-gradient-to-tr from-[#C2A355] to-[#3B5067] shadow-2xl shadow-black/40">
+            <div className="w-full h-full rounded-[1.6rem] overflow-hidden bg-white shadow-inner">
+              <Avatar
+                src={studentProfile?.profile_image}
+                name={user.full_name || user.username || 'Student'}
+                rounded="rounded-[1.6rem]"
+                size="xl"
+              />
+            </div>
           </div>
-          <button className="absolute -bottom-2 -right-2 p-3 bg-white text-slate-900 rounded-xl shadow-xl hover:scale-110 active:scale-95 transition-all ring-8 ring-slate-900">
-             <Camera className="w-5 h-5 flex items-center justify-center" />
+          <button
+            onClick={() => fileRef.current?.click()}
+            disabled={uploading}
+            className="absolute -bottom-2 -right-2 p-3 bg-white text-slate-900 rounded-xl shadow-xl hover:scale-110 active:scale-95 transition-all ring-8 ring-slate-900 disabled:opacity-60"
+          >
+            {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Camera className="w-5 h-5" />}
           </button>
-       </div>
-       
-       <div className="text-center md:text-left space-y-4 flex-1 min-w-0">
+          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => upload(e.target.files?.[0])} />
+        </div>
+
+        <div className="text-center md:text-left space-y-3 flex-1 min-w-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-lg text-[10px] font-black uppercase tracking-widest opacity-80 backdrop-blur-md antialiased border border-white/5">
-             <ShieldCheck className="w-3.5 h-3.5" />
-             Verified Student Identity
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Verified Student Identity
           </div>
-          <h2 className="text-4xl font-black tracking-tight leading-none antialiased">{user.full_name || user.username}</h2>
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-             <div className="flex items-center gap-2 text-indigo-300 font-bold text-xs uppercase tracking-widest">
-                <GraduationCap className="w-4 h-4" />
-                Matric: {user.username}
-             </div>
-             <div className="w-1.5 h-1.5 bg-slate-700 rounded-full hidden md:block" />
-             <div className="flex items-center gap-2 text-slate-400 font-bold text-xs uppercase tracking-widest">
-                <Building2 className="w-4 h-4" />
-                {studentProfile?.course || 'No Course Set'}
-             </div>
+          <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-none antialiased break-words">{user.full_name || user.username}</h2>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <div className="flex items-center gap-2 text-[#C2A355] font-bold text-xs uppercase tracking-widest">
+              <GraduationCap className="w-4 h-4" />
+              Matric: {user.username}
+            </div>
+            <div className="flex items-center gap-2 text-slate-400 font-bold text-xs uppercase tracking-widest">
+              <Building2 className="w-4 h-4" />
+              {studentProfile?.department || 'No Department Set'}
+            </div>
           </div>
-       </div>
+          {error && <p className="text-xs font-bold text-rose-300">{error}</p>}
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const InfoSection = ({ title, children }) => (
   <div className="space-y-6">
@@ -99,8 +138,7 @@ const SettingItem = ({ icon: Icon, title, isDanger, onClick }) => (
 );
 
 const StudentProfile = () => {
-  const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || '{}'));
   const studentProfile = user.student_profile || {};
 
   const handleLogout = () => {
@@ -108,19 +146,23 @@ const StudentProfile = () => {
     window.location.href = '/auth/login';
   };
 
+  const handleImageUploaded = (updated) => {
+    setUser(prev => ({ ...prev, ...updated }));
+  };
+
   return (
-    <div className="max-w-5xl mx-auto space-y-16">
+    <div className="max-w-5xl mx-auto space-y-12">
       <header className="flex items-center justify-between px-2">
          <div>
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight antialiased">Account Settings</h2>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight antialiased">Account Settings</h2>
             <p className="text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mt-1 antialiased">Control center and profile identity</p>
          </div>
-         <button className="p-3 bg-white border border-slate-200 text-slate-400 rounded-xl hover:text-indigo-600 hover:border-indigo-200 transition-all shadow-sm">
-            <Settings className="w-6 h-6" />
+         <button className="p-3 bg-white border border-slate-200 text-slate-400 rounded-xl hover:text-brand hover:border-brand-border transition-all shadow-sm">
+            <Settings className="w-5 h-5" />
          </button>
       </header>
 
-      <ProfileHeader user={user} studentProfile={studentProfile} />
+      <ProfileHeader user={user} studentProfile={studentProfile} onImageUploaded={handleImageUploaded} />
 
       <InfoSection title="Industry & Placement Details">
          <DetailCard icon={Briefcase} label="Host Organization" title={studentProfile.company_name || "Syncing Placement..."} desc="Official SIWES Partner" />

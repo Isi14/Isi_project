@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import Avatar from '@/components/Avatar';
 
 const formatRelative = (iso) => {
   if (!iso) return 'No submissions yet';
@@ -41,12 +42,8 @@ const AcademicStudentCard = ({ student, idx, onAudit }) => {
     >
       <div className="flex flex-col sm:flex-row sm:items-start gap-5 pb-5 border-b border-slate-50">
         <div className="relative shrink-0 pt-0.5">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 bg-slate-50 rounded-xl overflow-hidden shadow-inner ring-4 ring-indigo-500/5 group-hover:rotate-3 transition-transform">
-            <img
-              src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${student.full_name}&backgroundColor=b6e3f4`}
-              className="w-full h-full object-cover"
-              alt={student.full_name}
-            />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shadow-inner border border-slate-100 ring-4 ring-brand/5 group-hover:rotate-3 transition-transform">
+            <Avatar src={student.profile_image} name={student.full_name} rounded="rounded-xl" size="md" />
           </div>
         </div>
 

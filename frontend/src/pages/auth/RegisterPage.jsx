@@ -86,8 +86,7 @@ const RegisterPage = () => {
     setError('');
 
     try {
-      // Logic mapped to StudentRegistrationSerializer fields
-      await authApi.registerStudent({
+      const response = await authApi.registerStudent({
         matric_number: formData.matric_number,
         password: formData.password,
         full_name: formData.full_name,
@@ -98,7 +97,14 @@ const RegisterPage = () => {
         industry_supervisor_id: formData.industry_supervisor_id
       });
 
-      navigate('/auth/login', { state: { message: 'Registration successful! Please login with your matric number.' } });
+      const { access, refresh, role: userRole, user: userData } = response.data;
+      
+      localStorage.setItem('access_token', access);
+      localStorage.setItem('refresh_token', refresh);
+      localStorage.setItem('user_role', userRole);
+      localStorage.setItem('user', JSON.stringify(userData));
+
+      navigate('/student/dashboard');
 
     } catch (err) {
       console.error(err);

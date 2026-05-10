@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ClipboardList, Search, Filter, 
@@ -11,9 +11,10 @@ import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import Avatar from '@/components/Avatar';
 import EndorsementModal from './EndorsementModal';
 
-const LogReviewCard = ({ studentName, date, content, status, idx, onEndorse }) => {
+const LogReviewCard = ({ studentName, studentImage, date, content, status, idx, onEndorse, comment, endorsedAt }) => {
   const statusConfig = {
     'Needs Review': { color: 'text-amber-600 bg-amber-50 border-amber-100', icon: Clock },
     'Approved': { color: 'text-emerald-600 bg-emerald-50 border-emerald-100', icon: CheckCircle2 },
@@ -39,7 +40,7 @@ const LogReviewCard = ({ studentName, date, content, status, idx, onEndorse }) =
              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
                 <div className="flex items-center gap-4">
                    <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm ring-4 ring-slate-50">
-                      <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${studentName}&backgroundColor=b6e3f4`} alt={studentName} />
+                      <Avatar src={studentImage} name={studentName} rounded="rounded-xl" size="sm" />
                    </div>
                    <div>
                       <h4 className="text-lg font-black text-slate-900 antialiased leading-none mb-1 uppercase tracking-tight">{studentName}</h4>
@@ -52,7 +53,7 @@ const LogReviewCard = ({ studentName, date, content, status, idx, onEndorse }) =
                 </div>
              </div>
              
-             <div className="bg-slate-50 rounded-[1.5rem] p-6 sm:p-8 border border-slate-100 mb-8 relative">
+             <div className="bg-slate-50 rounded-[1.5rem] p-6 sm:p-8 border border-slate-100 mb-6 relative">
                 <div className="absolute top-4 right-6 opacity-10">
                    <FileText className="w-12 h-12" />
                 </div>
@@ -64,6 +65,21 @@ const LogReviewCard = ({ studentName, date, content, status, idx, onEndorse }) =
                    {content}
                 </p>
              </div>
+
+             {comment && (
+                <div className="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-5 mb-6 flex gap-3">
+                   <MessageSquare className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                   <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-1">Your Comment</p>
+                      <p className="text-sm text-slate-700 leading-relaxed italic">"{comment}"</p>
+                      {endorsedAt && (
+                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">
+                            Endorsed {new Date(endorsedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                         </p>
+                      )}
+                   </div>
+                </div>
+             )}
 
              <div className="flex flex-col sm:flex-row items-center gap-4">
                 <button
@@ -97,17 +113,22 @@ const IndustryLogs = () => {
     }
   });
 
-  const logs = (data || []).filter(log => {
-    if (activeFilter === 'Pending') return !log.is_endorsed_by_industry;
+  const logs = useMemo(() => {
+    const all = data || [];
+    const now = Date.now();
+    if (activeFilter === 'Pending') return all.filter(l => !l.is_endorsed_by_industry);
+    if (activeFilter === 'Approved') return all.filter(l => l.is_endorsed_by_industry);
     if (activeFilter === 'Urgent Alerts') {
-      // older than 3 days and unendorsed
-      const ageDays = (Date.now() - new Date(log.date).getTime()) / 86400000;
-      return !log.is_endorsed_by_industry && ageDays > 3;
+      return all.filter(l => {
+        if (l.is_endorsed_by_industry) return false;
+        const ageDays = (now - new Date(l.date).getTime()) / 86400000;
+        return ageDays > 3;
+      });
     }
-    return true;
-  });
+    return all;
+  }, [data, activeFilter]);
 
-  const filters = ['Pending', 'All Sessions', 'Urgent Alerts'];
+  const filters = ['Pending', 'Approved', 'All Sessions', 'Urgent Alerts'];
 
   return (
     <div className="max-w-4xl mx-auto space-y-10 pb-32 px-2 sm:px-0">
@@ -144,9 +165,12 @@ const IndustryLogs = () => {
                <LogReviewCard
                  key={log.id}
                  studentName={log.student_name}
+                 studentImage={log.student_profile_image}
                  date={log.date}
                  content={log.activity_description}
                  status={log.is_endorsed_by_industry ? 'Approved' : 'Needs Review'}
+                 comment={log.industry_comment}
+                 endorsedAt={log.endorsed_at}
                  idx={idx}
                  onEndorse={() => setEndorsementTarget({
                    id: log.id,

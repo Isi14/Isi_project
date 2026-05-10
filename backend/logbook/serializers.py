@@ -12,6 +12,7 @@ class CurrentStudentProfileDefault:
 class DailyEntrySerializer(serializers.ModelSerializer):
     student_name = serializers.CharField(source='student.full_name', read_only=True)
     student_matric = serializers.CharField(source='student.matric_number', read_only=True)
+    student_profile_image = serializers.ImageField(source='student.profile_image', read_only=True)
     student = serializers.HiddenField(default=CurrentStudentProfileDefault())
 
     class Meta:
@@ -20,9 +21,9 @@ class DailyEntrySerializer(serializers.ModelSerializer):
             'id', 'date', 'activity_description', 'lessons_learned',
             'is_endorsed_by_industry', 'industry_comment', 'endorsed_at',
             'created_at', 'updated_at',
-            'student_name', 'student_matric', 'student'
+            'student_name', 'student_matric', 'student_profile_image', 'student'
         ]
-        read_only_fields = ['id', 'created_at', 'updated_at', 'student_name', 'student_matric',
+        read_only_fields = ['id', 'created_at', 'updated_at', 'student_name', 'student_matric', 'student_profile_image',
                             'is_endorsed_by_industry', 'industry_comment', 'endorsed_at']
         validators = [
             UniqueTogetherValidator(
@@ -44,6 +45,7 @@ class WeeklySummarySerializer(serializers.ModelSerializer):
     student_matric = serializers.CharField(source='student.matric_number', read_only=True)
     student_course = serializers.CharField(source='student.department', read_only=True)
     student_company = serializers.CharField(source='student.company_name', read_only=True)
+    student_profile_image = serializers.ImageField(source='student.profile_image', read_only=True)
 
     class Meta:
         model = WeeklySummary
@@ -52,7 +54,8 @@ class WeeklySummarySerializer(serializers.ModelSerializer):
             'industry_comment', 'is_endorsed_by_industry',
             'academic_comment', 'is_reviewed_by_academic',
             'academic_score', 'attached_sketch', 'created_at',
-            'student_name', 'student_matric', 'student_course', 'student_company'
+            'student_name', 'student_matric', 'student_course', 'student_company',
+            'student_profile_image'
         ]
         read_only_fields = ['id', 'industry_comment', 'is_endorsed_by_industry', 'academic_comment',
                             'is_reviewed_by_academic', 'academic_score', 'created_at']

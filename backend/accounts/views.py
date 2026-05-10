@@ -1,9 +1,11 @@
 from django.db.models import Count, Max, Q
 from rest_framework import generics, status, permissions
+from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny
 from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.tokens import RefreshToken
 from .models import User, StudentProfile, IndustrySupervisorProfile, AcademicSupervisorProfile
 from .serializers import (
     StudentRegistrationSerializer,
@@ -27,10 +29,13 @@ class StudentRegisterView(generics.CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        refresh = RefreshToken.for_user(user)
         return Response({
             "message": "Student account created successfully.",
-            "username": user.username,
-            "role": user.role
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+            "role": user.role,
+            "user": MeView._build_payload(user, request)
         }, status=status.HTTP_201_CREATED)
 
 
@@ -43,10 +48,13 @@ class IndustrySupervisorRegisterView(generics.CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        refresh = RefreshToken.for_user(user)
         return Response({
             "message": "Industry Supervisor account created successfully.",
-            "username": user.username,
-            "role": user.role
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+            "role": user.role,
+            "user": MeView._build_payload(user, request)
         }, status=status.HTTP_201_CREATED)
 
 
@@ -59,10 +67,13 @@ class AcademicSupervisorRegisterView(generics.CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        refresh = RefreshToken.for_user(user)
         return Response({
             "message": "Academic Supervisor account created successfully.",
-            "username": user.username,
-            "role": user.role
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
+            "role": user.role,
+            "user": MeView._build_payload(user, request)
         }, status=status.HTTP_201_CREATED)
 
 
@@ -70,12 +81,15 @@ class MyTokenObtainPairView(TokenObtainPairView):
     serializer_class = MyTokenObtainPairSerializer
 
 
-def _student_progress_payload(student):
+def _student_progress_payload(student, request=None):
     """Returns enriched student data including computed progress metrics."""
     total_weeks = student.weekly_summaries.count()
     endorsed_weeks = student.weekly_summaries.filter(is_endorsed_by_industry=True).count()
     reviewed_weeks = student.weekly_summaries.filter(is_reviewed_by_academic=True).count()
     last_log = student.daily_entries.order_by('-date').first()
+    image = ''
+    if student.profile_image:
+        image = request.build_absolute_uri(student.profile_image.url) if request else student.profile_image.url
     return {
         'id': student.id,
         'full_name': student.full_name,
@@ -84,6 +98,7 @@ def _student_progress_payload(student):
         'department': student.department,
         'company_name': student.company_name,
         'company_address': student.company_address,
+        'profile_image': image,
         'industry_supervisor_name': (
             student.industry_supervisor.user.get_full_name() or student.industry_supervisor.user.username
         ) if student.industry_supervisor else None,
@@ -111,7 +126,7 @@ class StudentListView(generics.ListAPIView):
             qs = StudentProfile.objects.filter(institution=user.academic_profile.institution)
         else:
             qs = StudentProfile.objects.none()
-        return Response([_student_progress_payload(s) for s in qs])
+        return Response([_student_progress_payload(s, request) for s in qs])
 
 
 class StudentDetailView(generics.RetrieveAPIView):
@@ -127,7 +142,7 @@ class StudentDetailView(generics.RetrieveAPIView):
             return Response({'detail': 'Not allowed.'}, status=403)
         if user.role == 'ACADEMIC' and student.institution != user.academic_profile.institution:
             return Response({'detail': 'Not allowed.'}, status=403)
-        return Response(_student_progress_payload(student))
+        return Response(_student_progress_payload(student, request))
 
 
 class ClaimStudentView(APIView):
@@ -149,7 +164,7 @@ class ClaimStudentView(APIView):
         if not student.company_name:
             student.company_name = request.user.industry_profile.company_name or student.company_name
         student.save()
-        return Response(_student_progress_payload(student), status=200)
+        return Response(_student_progress_payload(student, request), status=200)
 
 
 class MeView(APIView):
@@ -158,6 +173,11 @@ class MeView(APIView):
 
     def get(self, request):
         user = request.user
+        payload = self._build_payload(user, request)
+        return Response(payload)
+
+    @staticmethod
+    def _build_payload(user, request):
         payload = {
             'username': user.username,
             'email': user.email,
@@ -165,9 +185,33 @@ class MeView(APIView):
             'full_name': user.get_full_name() or user.username,
         }
         if user.role == 'STUDENT' and hasattr(user, 'student_profile'):
-            payload['student_profile'] = StudentProfileSerializer(user.student_profile).data
+            payload['student_profile'] = StudentProfileSerializer(user.student_profile, context={'request': request}).data
         elif user.role == 'INDUSTRY' and hasattr(user, 'industry_profile'):
-            payload['industry_profile'] = IndustrySupervisorProfileSerializer(user.industry_profile).data
+            payload['industry_profile'] = IndustrySupervisorProfileSerializer(user.industry_profile, context={'request': request}).data
         elif user.role == 'ACADEMIC' and hasattr(user, 'academic_profile'):
-            payload['academic_profile'] = AcademicSupervisorProfileSerializer(user.academic_profile).data
-        return Response(payload)
+            payload['academic_profile'] = AcademicSupervisorProfileSerializer(user.academic_profile, context={'request': request}).data
+        return payload
+
+
+class ProfileImageUploadView(APIView):
+    """Upload or replace the current user's profile_image on whichever profile they have."""
+    permission_classes = [permissions.IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        image = request.FILES.get('profile_image')
+        if not image:
+            return Response({'detail': 'profile_image file is required.'}, status=400)
+        user = request.user
+        profile = None
+        if user.role == 'STUDENT' and hasattr(user, 'student_profile'):
+            profile = user.student_profile
+        elif user.role == 'INDUSTRY' and hasattr(user, 'industry_profile'):
+            profile = user.industry_profile
+        elif user.role == 'ACADEMIC' and hasattr(user, 'academic_profile'):
+            profile = user.academic_profile
+        if profile is None:
+            return Response({'detail': 'No profile found for this user.'}, status=400)
+        profile.profile_image = image
+        profile.save(update_fields=['profile_image'])
+        return Response(MeView._build_payload(user, request))

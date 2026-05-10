@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import Avatar from '@/components/Avatar';
 import GradingModal from './GradingModal';
 
 const AcademicMetric = ({ title, value, detail, color, icon: Icon, isLoading }) => (
@@ -41,7 +42,7 @@ const AcademicMetric = ({ title, value, detail, color, icon: Icon, isLoading }) 
   </div>
 );
 
-const StudentActivityCard = ({ name, matric, week, progress, status, statusColor, lastLog, placement, idx, onGrade }) => (
+const StudentActivityCard = ({ name, image, matric, week, progress, status, statusColor, lastLog, placement, idx, onGrade }) => (
   <motion.div
     initial={{ opacity: 0, x: -10 }}
     animate={{ opacity: 1, x: 0 }}
@@ -51,12 +52,8 @@ const StudentActivityCard = ({ name, matric, week, progress, status, statusColor
   >
      <div className="flex items-start gap-6 pb-6 border-b border-slate-50">
         <div className="relative shrink-0 pt-0.5">
-           <div className="w-16 h-16 bg-slate-50 rounded-xl overflow-hidden shadow-inner group-hover:rotate-3 transition-transform">
-              <img 
-                src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${name}&backgroundColor=b6e3f4`} 
-                className="w-full h-full object-cover" 
-                alt={name}
-              />
+           <div className="w-16 h-16 rounded-xl overflow-hidden shadow-inner border border-slate-100 group-hover:rotate-3 transition-transform">
+              <Avatar src={image} name={name} rounded="rounded-xl" size="md" />
            </div>
         </div>
         
@@ -178,6 +175,7 @@ const AcademicDashboard = () => {
                   <StudentActivityCard
                     key={s.id}
                     name={s.student_name}
+                    image={s.student_profile_image}
                     matric={s.student_matric}
                     week={s.week_number}
                     progress={Math.floor((s.week_number / 24) * 100)}

@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import Avatar from '@/components/Avatar';
 import AddInternModal from './AddInternModal';
 import EndorsementModal from './EndorsementModal';
 
@@ -35,7 +36,7 @@ const MetricCard = ({ icon: Icon, title, value, color, detail, isLoading }) => (
   </div>
 );
 
-const PendingReviewCard = ({ name, week, course, matric, idx, onReview }) => (
+const PendingReviewCard = ({ name, week, course, matric, image, idx, onReview }) => (
   <motion.div 
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
@@ -43,12 +44,8 @@ const PendingReviewCard = ({ name, week, course, matric, idx, onReview }) => (
     className="bg-white rounded-2xl p-6 border border-slate-200/60 hover:border-indigo-200 hover:shadow-md transition-all flex items-center gap-6 group"
   >
      <div className="relative shrink-0">
-        <div className="w-14 h-14 bg-indigo-50 rounded-xl overflow-hidden shadow-inner group-hover:ring-4 ring-indigo-500/10 transition-all">
-           <img 
-             src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${name}&backgroundColor=b6e3f4`} 
-             className="w-full h-full object-cover" 
-             alt={name}
-           />
+        <div className="w-14 h-14 rounded-xl overflow-hidden shadow-inner border border-slate-100 group-hover:ring-4 ring-brand/10 transition-all">
+           <Avatar src={image} name={name} rounded="rounded-xl" size="md" />
         </div>
         <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white ring-1 ring-emerald-500/10 shadow-sm" />
      </div>
@@ -149,6 +146,7 @@ const IndustryDashboard = () => {
                       name={item.student_name}
                       week={item.week_number}
                       course={item.student_course}
+                      image={item.student_profile_image}
                       idx={idx}
                       onReview={() => setEndorsementTarget({
                         id: item.id,

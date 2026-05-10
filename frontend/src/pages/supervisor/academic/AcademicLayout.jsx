@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import Avatar from '@/components/Avatar';
 
 const AcademicLayout = () => {
   const location = useLocation();
@@ -61,11 +62,11 @@ const AcademicLayout = () => {
         <div className="mt-auto px-8 pb-10">
            <div className="bg-slate-800/40 rounded-2xl p-5 border border-slate-700/50">
               <div className="flex items-center gap-3 mb-4 min-w-0">
-                 <div className="w-10 h-10 rounded-lg bg-indigo-100 p-0.5 border border-white/10 shrink-0 overflow-hidden shadow-xl ring-2 ring-indigo-500/10">
-                    <img 
-                      src={`https://api.dicebear.com/7.x/initials/svg?seed=${user.full_name || 'Academic'}`} 
-                      className="w-full h-full rounded-md object-cover" 
-                      alt="User"
+                 <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10 shadow-xl">
+                    <Avatar
+                      src={user.academic_profile?.profile_image}
+                      name={user.full_name || 'Academic'}
+                      rounded="rounded-md"
                     />
                  </div>
                  <div className="min-w-0">

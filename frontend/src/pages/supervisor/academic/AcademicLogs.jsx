@@ -45,9 +45,16 @@ const SummaryCard = ({ summary, idx, onGrade }) => {
           </div>
 
           {summary.industry_comment && (
-            <div className="bg-slate-50 border border-slate-100 rounded-xl p-3 sm:p-4 mb-4">
+            <div className="bg-slate-50 border border-slate-100 rounded-xl p-3 sm:p-4 mb-3">
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Industry Note</p>
               <p className="text-xs text-slate-600 leading-relaxed italic line-clamp-3">"{summary.industry_comment}"</p>
+            </div>
+          )}
+
+          {summary.academic_comment && (
+            <div className="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 sm:p-4 mb-3">
+              <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-1">Your Comment</p>
+              <p className="text-xs text-slate-700 leading-relaxed italic line-clamp-4">"{summary.academic_comment}"</p>
             </div>
           )}
 

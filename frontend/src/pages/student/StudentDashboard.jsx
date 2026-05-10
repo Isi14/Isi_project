@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { Link, useOutletContext } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
+import Avatar from '@/components/Avatar';
 
 const MainMetric = ({ icon: Icon, title, value, detail, color, trend }) => (
   <div className="bg-white rounded-2xl p-7 border border-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-slate-200/40 transition-all duration-300 group">
@@ -115,13 +116,16 @@ const StudentDashboard = () => {
 
          <div className="shrink-0 relative group">
             <div className="absolute -inset-4 bg-indigo-100/50 rounded-[2.5rem] blur-2xl group-hover:bg-indigo-200/50 transition-all duration-700" />
-            <div className="relative w-48 h-48 md:w-56 md:h-56 bg-white rounded-[2rem] p-4 shadow-xl border border-slate-100">
-               <img 
-                 src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${studentName}&backgroundColor=b6e3f4`} 
-                 className="w-full h-full rounded-[1.5rem] object-cover bg-slate-50 shadow-inner" 
-                 alt="User"
-               />
-               <div className="absolute -bottom-3 -right-3 w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center shadow-lg ring-8 ring-white group-hover:scale-110 transition-transform">
+            <div className="relative w-44 h-44 md:w-56 md:h-56 bg-white rounded-[2rem] p-3 shadow-xl border border-slate-100">
+               <div className="w-full h-full rounded-[1.5rem] overflow-hidden bg-slate-50 shadow-inner">
+                  <Avatar
+                    src={studentProfile.profile_image}
+                    name={studentName}
+                    rounded="rounded-[1.5rem]"
+                    size="xl"
+                  />
+               </div>
+               <div className="absolute -bottom-3 -right-3 w-14 h-14 bg-brand text-white rounded-2xl flex items-center justify-center shadow-lg ring-8 ring-white group-hover:scale-110 transition-transform">
                   <Award className="w-7 h-7" />
                </div>
             </div>
@@ -222,13 +226,13 @@ const StudentDashboard = () => {
                   </div>
                   <div className="flex items-center gap-3">
                      <div className="flex items-center -space-x-2">
-                        {[1, 2, 3].map(i => (
-                           <div key={i} className="w-8 h-8 rounded-full bg-slate-800 border-2 border-indigo-900 p-0.5 overflow-hidden ring-1 ring-white/10">
-                              <img src={`https://api.dicebear.com/7.x/initials/svg?seed=SUP${i}`} alt="Avatar" />
+                        {(studentProfile.industry_supervisor_name ? [studentProfile.industry_supervisor_name] : ['Industry']).map((label, i) => (
+                           <div key={i} className="w-8 h-8 rounded-full overflow-hidden border-2 border-slate-900 ring-1 ring-white/10">
+                              <Avatar name={label} rounded="rounded-full" size="xs" />
                            </div>
                         ))}
                      </div>
-                     <span className="text-[10px] font-bold text-indigo-200 antialiased uppercase">Industry Supervisors</span>
+                     <span className="text-[10px] font-bold text-[#C2A355] antialiased uppercase">Industry Supervisor</span>
                   </div>
                   <button className="w-full py-3 bg-white text-indigo-900 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-indigo-50 transition-all antialiased mb-[-10px]">
                      Contact Desk

@@ -105,27 +105,31 @@ class AcademicSupervisorRegistrationSerializer(serializers.ModelSerializer):
 class StudentProfileSerializer(serializers.ModelSerializer):
     industry_supervisor_name = serializers.CharField(source='industry_supervisor.user.get_full_name', read_only=True)
     institution_name = serializers.CharField(source='institution', read_only=True)
+    profile_image = serializers.ImageField(read_only=True)
 
     class Meta:
         model = StudentProfile
-        fields = ['id', 'full_name', 'matric_number', 'institution', 'institution_name', 'department', 'company_name', 'company_address', 'industry_supervisor_name']
+        fields = ['id', 'full_name', 'matric_number', 'institution', 'institution_name', 'department', 'company_name', 'company_address', 'industry_supervisor_name', 'profile_image']
 
 
 class StudentSummarySerializer(serializers.ModelSerializer):
-    """Lightweight summary of student used in supervisor select lists."""
     class Meta:
         model = StudentProfile
-        fields = ['id', 'full_name', 'matric_number', 'department', 'company_name']
+        fields = ['id', 'full_name', 'matric_number', 'department', 'company_name', 'profile_image']
 
 class IndustrySupervisorProfileSerializer(serializers.ModelSerializer):
+    profile_image = serializers.ImageField(read_only=True)
+
     class Meta:
         model = IndustrySupervisorProfile
-        fields = ['company_name', 'supervisor_id', 'company_address']
+        fields = ['company_name', 'supervisor_id', 'company_address', 'profile_image']
 
 class AcademicSupervisorProfileSerializer(serializers.ModelSerializer):
+    profile_image = serializers.ImageField(read_only=True)
+
     class Meta:
         model = AcademicSupervisorProfile
-        fields = ['institutional_id', 'institution', 'department']
+        fields = ['institutional_id', 'institution', 'department', 'profile_image']
 
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 

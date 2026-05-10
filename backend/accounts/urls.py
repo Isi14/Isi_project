@@ -9,6 +9,7 @@ from .views import (
     StudentDetailView,
     ClaimStudentView,
     MeView,
+    ProfileImageUploadView,
 )
 
 urlpatterns = [
@@ -23,6 +24,7 @@ urlpatterns = [
 
     # Identity / discovery
     path('me/', MeView.as_view(), name='me'),
+    path('me/profile-image/', ProfileImageUploadView.as_view(), name='me_profile_image'),
     path('students/', StudentListView.as_view(), name='student_list'),
     path('students/<int:pk>/', StudentDetailView.as_view(), name='student_detail'),
     path('students/claim/', ClaimStudentView.as_view(), name='student_claim'),

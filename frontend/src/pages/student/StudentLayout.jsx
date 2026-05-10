@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import Avatar from '@/components/Avatar';
 import AddLogModal from './AddLogModal';
 import AddWeeklySummaryModal from './AddWeeklySummaryModal';
 
@@ -66,11 +67,11 @@ const StudentLayout = () => {
         <div className="mt-auto px-8 pb-10">
            <div className="bg-slate-800/40 rounded-2xl p-5 border border-slate-700/50">
               <div className="flex items-center gap-3 mb-4">
-                 <div className="w-10 h-10 rounded-lg bg-indigo-100 p-0.5 border border-white/10 shrink-0">
-                    <img 
-                      src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.full_name || 'User'}&backgroundColor=b6e3f4`} 
-                      className="w-full h-full rounded-md object-cover overflow-hidden" 
-                      alt="User"
+                 <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10">
+                    <Avatar
+                      src={user.student_profile?.profile_image}
+                      name={user.full_name || user.username || 'Student'}
+                      rounded="rounded-md"
                     />
                  </div>
                  <div className="min-w-0">

@@ -35,8 +35,8 @@ class StudentProfile(models.Model):
     matric_number = models.CharField(max_length=50, unique=True)
     institution = models.CharField(max_length=255)
     department = models.CharField(max_length=255)
-    
-    # Placement Info
+    profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
+
     company_name = models.CharField(max_length=255)
     company_address = models.TextField()
     industry_supervisor = models.ForeignKey('IndustrySupervisorProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='students')
@@ -49,6 +49,7 @@ class IndustrySupervisorProfile(models.Model):
     supervisor_id = models.CharField(max_length=100, unique=True, null=True, blank=True)
     company_name = models.CharField(max_length=255, null=True, blank=True)
     company_address = models.TextField(null=True, blank=True)
+    profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
 
     def __str__(self):
         return self.user.username
@@ -58,6 +59,7 @@ class AcademicSupervisorProfile(models.Model):
     institutional_id = models.CharField(max_length=100, unique=True, null=True, blank=True)
     institution = models.CharField(max_length=255, null=True, blank=True)
     department = models.CharField(max_length=255, null=True, blank=True)
+    profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
 
     def __str__(self):
         return self.user.username

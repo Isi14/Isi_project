@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import serializers
 from .models import DailyEntry, WeeklySummary, Milestone, Visit, Notification
 from rest_framework.validators import UniqueTogetherValidator
@@ -33,6 +34,11 @@ class DailyEntrySerializer(serializers.ModelSerializer):
             )
         ]
 
+    def validate_date(self, value):
+        if value > timezone.localdate():
+            raise serializers.ValidationError("You cannot log an activity for a future date.")
+        return value
+
 
 class DailyEntryEndorsementSerializer(serializers.ModelSerializer):
     class Meta:
@@ -59,6 +65,15 @@ class WeeklySummarySerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id', 'industry_comment', 'is_endorsed_by_industry', 'academic_comment',
                             'is_reviewed_by_academic', 'academic_score', 'created_at']
+
+    def validate(self, attrs):
+        start = attrs.get('start_date')
+        end = attrs.get('end_date')
+        if start and start > timezone.localdate():
+            raise serializers.ValidationError({'start_date': "The week cannot start in the future."})
+        if start and end and end < start:
+            raise serializers.ValidationError({'end_date': "End date cannot be before the start date."})
+        return attrs
 
 class IndustryEndorsementSerializer(serializers.ModelSerializer):
     class Meta:

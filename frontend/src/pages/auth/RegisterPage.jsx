@@ -9,6 +9,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useNavigate, Link } from 'react-router-dom';
 import { authApi } from '@/lib/api';
+import { NG_STATES } from '@/lib/states';
 
 const ProgressBar = ({ progress }) => (
   <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden relative border border-slate-200/50">
@@ -39,6 +40,7 @@ const RegisterPage = () => {
     department: '',
     company_name: '',
     company_address: '',
+    state: '',
     industry_supervisor_id: '',
     password: '',
     confirm_password: '',
@@ -94,6 +96,7 @@ const RegisterPage = () => {
         department: formData.department,
         company_name: formData.company_name,
         company_address: formData.company_address,
+        state: formData.state,
         industry_supervisor_id: formData.industry_supervisor_id
       });
 
@@ -222,7 +225,14 @@ const RegisterPage = () => {
                     </div>
                     <div className="space-y-2">
                        <label className="text-xs font-black text-slate-500 uppercase tracking-wider ml-1">Placement Address</label>
-                       <input type="text" name="company_address" value={formData.company_address} onChange={handleChange} placeholder="e.g. Lagos, Nigeria" className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand/10 focus:border-brand outline-none transition-all font-medium" />
+                       <input type="text" name="company_address" value={formData.company_address} onChange={handleChange} placeholder="e.g. 12 Plot A, Lekki" className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand/10 focus:border-brand outline-none transition-all font-medium" />
+                    </div>
+                    <div className="md:col-span-2 space-y-2">
+                       <label className="text-xs font-black text-slate-500 uppercase tracking-wider ml-1">State of Placement</label>
+                       <select name="state" value={formData.state} onChange={handleChange} className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand/10 focus:border-brand outline-none transition-all font-medium">
+                          <option value="">Select State</option>
+                          {NG_STATES.map(s => <option key={s} value={s}>{s}</option>)}
+                       </select>
                     </div>
                   </div>
                 </motion.div>

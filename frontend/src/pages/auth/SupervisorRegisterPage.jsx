@@ -9,6 +9,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '@/lib/api';
+import { NG_STATES } from '@/lib/states';
 
 const FeatureBadge = ({ label }) => (
   <span className="inline-flex items-center px-3 py-1 bg-brand-muted text-brand text-[10px] uppercase font-bold tracking-wider rounded-lg border border-brand-border">
@@ -46,6 +47,7 @@ const SupervisorRegisterPage = () => {
     email: '',
     department: '',
     institution: '',
+    assigned_state: '',
     password: '',
   });
 
@@ -65,6 +67,7 @@ const SupervisorRegisterPage = () => {
         email: formData.email,
         department: formData.department,
         institution: formData.institution,
+        assigned_state: formData.assigned_state,
         password: formData.password
       });
 
@@ -164,11 +167,32 @@ const SupervisorRegisterPage = () => {
                           <option value="">Select Institution</option>
                           <option value="Redeemer's University">Redeemer's University</option>
                           <option value="University of Lagos">University of Lagos</option>
+                          <option value="Benson Idahosa University">Benson Idahosa University</option>
                         </select>
                         <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                           <ChevronRight className="w-5 h-5 rotate-90" />
                         </div>
                       </div>
+                    </div>
+                    <div className="space-y-2">
+                       <label className="text-xs font-black text-slate-500 uppercase tracking-wider ml-1">Assigned State / Region</label>
+                       <div className="relative">
+                         <select
+                           name="assigned_state"
+                           value={formData.assigned_state}
+                           onChange={handleChange}
+                           className="w-full px-4 py-4 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand/10 focus:border-brand outline-none transition-all font-medium appearance-none"
+                         >
+                           <option value="">Select State of Coverage</option>
+                           {NG_STATES.map(s => <option key={s} value={s}>{s}</option>)}
+                         </select>
+                         <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                           <ChevronRight className="w-5 h-5 rotate-90" />
+                         </div>
+                       </div>
+                       <p className="text-[10px] font-bold text-slate-400 leading-relaxed">
+                          Set by the SIWES Coordinator — you will only see students placed in this state.
+                       </p>
                     </div>
                     <div className="space-y-2">
                        <label className="text-xs font-black text-slate-500 uppercase tracking-wider ml-1">Set Account Password</label>

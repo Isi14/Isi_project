@@ -60,6 +60,12 @@ const AddLogModal = ({ isOpen, onClose }) => {
       return;
     }
 
+    const today = new Date().toISOString().split('T')[0];
+    if (formData.date > today) {
+      setError('You cannot log an activity for a future date.');
+      return;
+    }
+
     mutation.mutate(formData);
   };
 
@@ -122,9 +128,10 @@ const AddLogModal = ({ isOpen, onClose }) => {
                         <Calendar className="w-3.5 h-3.5" />
                         Engagement Date
                      </label>
-                     <input 
+                     <input
                         type="date"
                         required
+                        max={new Date().toISOString().split('T')[0]}
                         value={formData.date}
                         onChange={(e) => setFormData({...formData, date: e.target.value})}
                         className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black uppercase tracking-widest focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500 outline-none transition-all antialiased hover:bg-slate-100/50"

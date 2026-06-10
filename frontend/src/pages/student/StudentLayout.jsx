@@ -10,6 +10,7 @@ import {
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import Avatar from '@/components/Avatar';
+import NotificationBell from '@/components/NotificationBell';
 import AddLogModal from './AddLogModal';
 import AddWeeklySummaryModal from './AddWeeklySummaryModal';
 
@@ -112,10 +113,7 @@ const StudentLayout = () => {
                Help
             </button>
             <div className="h-4 w-px bg-slate-200 mx-1" />
-            <button className="relative p-2.5 text-slate-400 hover:text-indigo-600 transition-colors bg-slate-50 border border-slate-200 rounded-lg">
-               <Bell className="w-5 h-5" />
-               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-indigo-500 rounded-full border-2 border-white"></span>
-            </button>
+            <NotificationBell />
           </div>
         </header>
 

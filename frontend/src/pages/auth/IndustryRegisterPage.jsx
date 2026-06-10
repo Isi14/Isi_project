@@ -9,6 +9,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '@/lib/api';
+import { NG_STATES } from '@/lib/states';
 
 const FeatureBadge = ({ label }) => (
   <span className="inline-flex items-center px-3 py-1 bg-brand-muted text-brand text-[10px] uppercase font-bold tracking-wider rounded-lg border border-brand-border">
@@ -43,6 +44,7 @@ const IndustryRegisterPage = () => {
   const [formData, setFormData] = useState({
     company_name: '',
     company_address: '',
+    state: '',
     email: '',
     full_name: '',
     supervisor_id: '',
@@ -61,6 +63,8 @@ const IndustryRegisterPage = () => {
     try {
       const response = await authApi.registerIndustry({
         company_name: formData.company_name,
+        company_address: formData.company_address,
+        state: formData.state,
         email: formData.email,
         full_name: formData.full_name,
         supervisor_id: formData.supervisor_id,
@@ -140,6 +144,18 @@ const IndustryRegisterPage = () => {
                      <FormField label="Company Email (Login)" name="email" value={formData.email} onChange={handleChange} icon={Mail} type="email" placeholder="hr@company.com" />
                      <div className="md:col-span-2">
                         <FormField label="Company Address" name="company_address" value={formData.company_address} onChange={handleChange} icon={MapPin} placeholder="e.g. 12 Plot A, Lekki Phase 1, Lagos" />
+                     </div>
+                     <div className="md:col-span-2 space-y-2">
+                        <label className="text-xs font-black text-slate-500 uppercase tracking-wider ml-1">State</label>
+                        <select
+                          name="state"
+                          value={formData.state}
+                          onChange={handleChange}
+                          className="w-full px-5 py-4 bg-slate-50/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-brand/10 focus:border-brand outline-none transition-all font-medium appearance-none"
+                        >
+                          <option value="">Select State</option>
+                          {NG_STATES.map(s => <option key={s} value={s}>{s}</option>)}
+                        </select>
                      </div>
                   </div>
                </div>

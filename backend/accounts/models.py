@@ -39,6 +39,7 @@ class StudentProfile(models.Model):
 
     company_name = models.CharField(max_length=255)
     company_address = models.TextField()
+    state = models.CharField(max_length=64, blank=True, default='')
     industry_supervisor = models.ForeignKey('IndustrySupervisorProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='students')
 
     def __str__(self):
@@ -49,6 +50,7 @@ class IndustrySupervisorProfile(models.Model):
     supervisor_id = models.CharField(max_length=100, unique=True, null=True, blank=True)
     company_name = models.CharField(max_length=255, null=True, blank=True)
     company_address = models.TextField(null=True, blank=True)
+    state = models.CharField(max_length=64, blank=True, default='')
     profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
 
     def __str__(self):
@@ -59,6 +61,7 @@ class AcademicSupervisorProfile(models.Model):
     institutional_id = models.CharField(max_length=100, unique=True, null=True, blank=True)
     institution = models.CharField(max_length=255, null=True, blank=True)
     department = models.CharField(max_length=255, null=True, blank=True)
+    assigned_state = models.CharField(max_length=64, blank=True, default='')
     profile_image = models.ImageField(upload_to='profile_images/', blank=True, null=True)
 
     def __str__(self):

@@ -98,6 +98,7 @@ def _student_progress_payload(student, request=None):
         'department': student.department,
         'company_name': student.company_name,
         'company_address': student.company_address,
+        'state': student.state,
         'profile_image': image,
         'industry_supervisor_name': (
             student.industry_supervisor.user.get_full_name() or student.industry_supervisor.user.username
@@ -124,6 +125,9 @@ class StudentListView(generics.ListAPIView):
             qs = StudentProfile.objects.filter(industry_supervisor=user.industry_profile)
         elif user.role == 'ACADEMIC':
             qs = StudentProfile.objects.filter(institution=user.academic_profile.institution)
+            assigned_state = (user.academic_profile.assigned_state or '').strip()
+            if assigned_state:
+                qs = qs.filter(state=assigned_state)
         else:
             qs = StudentProfile.objects.none()
         return Response([_student_progress_payload(s, request) for s in qs])
@@ -140,8 +144,11 @@ class StudentDetailView(generics.RetrieveAPIView):
         # Authorize
         if user.role == 'INDUSTRY' and student.industry_supervisor_id != getattr(user.industry_profile, 'id', None):
             return Response({'detail': 'Not allowed.'}, status=403)
-        if user.role == 'ACADEMIC' and student.institution != user.academic_profile.institution:
-            return Response({'detail': 'Not allowed.'}, status=403)
+        if user.role == 'ACADEMIC':
+            profile = user.academic_profile
+            assigned_state = (profile.assigned_state or '').strip()
+            if student.institution != profile.institution or (assigned_state and student.state != assigned_state):
+                return Response({'detail': 'Not allowed.'}, status=403)
         return Response(_student_progress_payload(student, request))
 
 

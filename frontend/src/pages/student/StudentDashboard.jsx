@@ -92,6 +92,19 @@ const StudentDashboard = () => {
     }
   });
 
+  const { data: visits } = useQuery({
+    queryKey: ['student-visits'],
+    queryFn: async () => {
+      const response = await api.get('/logbook/visits/');
+      const data = response.data.results || response.data;
+      if (!Array.isArray(data)) return [];
+      return data
+        .filter(v => v.status !== 'VERIFIED' && v.status !== 'CANCELLED')
+        .sort((a, b) => new Date(a.scheduled_date) - new Date(b.scheduled_date))
+        .slice(0, 3);
+    }
+  });
+
   const studentName = user.full_name || user.username || "Alex";
   const studentProfile = user.student_profile || {};
   const placement = studentProfile.company_name || "Unassigned Placement";
@@ -216,6 +229,36 @@ const StudentDashboard = () => {
                   <QuickAction icon={History} title="Archive Search" label="Historical data" color="bg-slate-400" />
                </div>
             </div>
+
+            {visits && visits.length > 0 && (
+              <div className="bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-[0.15em] antialiased">Upcoming Visits</h3>
+                  <span className="px-2.5 py-1 bg-indigo-50 text-indigo-600 rounded-md text-[9px] font-black uppercase tracking-widest border border-indigo-100">
+                    {visits.length}
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {visits.map(v => {
+                    const date = v.scheduled_date ? new Date(v.scheduled_date) : null;
+                    return (
+                      <div key={v.id} className="flex items-center gap-4 p-3 bg-slate-50/60 border border-slate-100 rounded-xl">
+                        <div className="flex flex-col items-center justify-center w-12 h-12 bg-white rounded-lg border border-slate-100 shrink-0">
+                          <span className="text-[9px] font-black uppercase text-slate-400 leading-none">{date?.toLocaleDateString('en-US', { month: 'short' }) || 'TBD'}</span>
+                          <span className="text-lg font-black text-slate-900 leading-none mt-0.5">{date?.getDate() || '?'}</span>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-black text-slate-900 antialiased truncate">{v.supervisor_name || 'Academic Supervisor'}</p>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 truncate">
+                            {v.location || `${v.distance_km || 0}km`} • {v.status}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className="bg-indigo-900 rounded-[2rem] p-8 text-white relative overflow-hidden shadow-2xl">
                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-16 -mt-16" />

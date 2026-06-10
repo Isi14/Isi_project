@@ -40,6 +40,7 @@ const StudentRow = ({ student, idx }) => {
       </td>
       <td className="py-5 px-4">
         <p className="text-xs font-bold text-slate-500 truncate max-w-[180px]">{student.department}</p>
+        {student.state && <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-1">{student.state}</p>}
       </td>
       <td className="py-5 px-4">
         <div className="flex items-center gap-2">

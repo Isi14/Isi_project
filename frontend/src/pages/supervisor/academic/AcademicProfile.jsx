@@ -163,6 +163,7 @@ const AcademicProfile = () => {
         <DetailCard icon={BookOpen} label="Institution" title={profile.institution || 'Not set'} desc="University" />
         <DetailCard icon={Building2} label="Department" title={profile.department || 'Not set'} desc="Faculty Unit" />
         <DetailCard icon={Hash} label="Staff ID" title={profile.institutional_id || 'Unassigned'} desc="Institutional Identifier" />
+        <DetailCard icon={Hash} label="Assigned State" title={profile.assigned_state || 'All states'} desc="Coverage Region" />
       </InfoSection>
 
       <InfoSection title="Account">

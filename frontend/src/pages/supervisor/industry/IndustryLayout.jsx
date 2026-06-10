@@ -9,6 +9,7 @@ import {
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import Avatar from '@/components/Avatar';
+import NotificationBell from '@/components/NotificationBell';
 
 const IndustryLayout = () => {
   const location = useLocation();
@@ -113,10 +114,7 @@ const IndustryLayout = () => {
                <ShieldAlert className="w-4 h-4 text-slate-300 group-hover:text-indigo-500" />
                Critical Alerts
             </button>
-            <button className="relative p-2.5 text-slate-400 hover:text-indigo-600 transition-colors bg-slate-50 border border-slate-200 rounded-lg">
-               <Bell className="w-5 h-5" />
-               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
-            </button>
+            <NotificationBell />
           </div>
         </header>
 

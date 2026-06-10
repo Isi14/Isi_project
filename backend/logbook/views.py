@@ -17,6 +17,29 @@ from accounts.models import StudentProfile, IndustrySupervisorProfile, AcademicS
 from accounts.permissions import IsStudent, IsIndustrySupervisor, IsAcademicSupervisor
 
 
+def filter_for_academic(qs, profile):
+    """Restrict a queryset (with a `student` FK) to the students an academic
+    supervisor may see: same institution, and same assigned state when one is set."""
+    qs = qs.filter(student__institution=profile.institution)
+    assigned_state = (profile.assigned_state or '').strip()
+    if assigned_state:
+        qs = qs.filter(student__state=assigned_state)
+    return qs
+
+
+def notify_supervisors_of_log(student, *, title, message, link):
+    """Notify a student's industry supervisor that a new log was submitted."""
+    supervisor = student.industry_supervisor
+    if supervisor:
+        Notification.objects.create(
+            recipient=supervisor.user,
+            title=title,
+            message=message,
+            notification_type=Notification.NotificationType.SYSTEM,
+            link=link,
+        )
+
+
 class DailyEntryListCreateView(generics.ListCreateAPIView):
     serializer_class = DailyEntrySerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -29,12 +52,21 @@ class DailyEntryListCreateView(generics.ListCreateAPIView):
         elif user.role == 'INDUSTRY':
             qs = DailyEntry.objects.filter(student__industry_supervisor=user.industry_profile)
         elif user.role == 'ACADEMIC':
-            qs = DailyEntry.objects.filter(student__institution=user.academic_profile.institution)
+            qs = filter_for_academic(DailyEntry.objects.all(), user.academic_profile)
 
         student_id = self.request.query_params.get('student')
         if student_id:
             qs = qs.filter(student_id=student_id)
         return qs
+
+    def perform_create(self, serializer):
+        instance = serializer.save()
+        notify_supervisors_of_log(
+            instance.student,
+            title="New daily log submitted",
+            message=f"{instance.student.full_name} logged an activity for {instance.date}.",
+            link='/industry/logs',
+        )
 
 
 class DailyEntryDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -84,7 +116,7 @@ class WeeklySummaryListCreateView(generics.ListCreateAPIView):
         elif user.role == 'INDUSTRY':
             qs = WeeklySummary.objects.filter(student__industry_supervisor=user.industry_profile)
         elif user.role == 'ACADEMIC':
-            qs = WeeklySummary.objects.filter(student__institution=user.academic_profile.institution)
+            qs = filter_for_academic(WeeklySummary.objects.all(), user.academic_profile)
 
         student_id = self.request.query_params.get('student')
         if student_id:
@@ -92,7 +124,13 @@ class WeeklySummaryListCreateView(generics.ListCreateAPIView):
         return qs
 
     def perform_create(self, serializer):
-        serializer.save(student=self.request.user.student_profile)
+        instance = serializer.save(student=self.request.user.student_profile)
+        notify_supervisors_of_log(
+            instance.student,
+            title="New weekly summary submitted",
+            message=f"{instance.student.full_name} submitted the Week {instance.week_number} summary.",
+            link='/industry/logs',
+        )
 
 
 class WeeklySummaryDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -106,7 +144,7 @@ class WeeklySummaryDetailView(generics.RetrieveUpdateDestroyAPIView):
         elif user.role == 'INDUSTRY':
             return WeeklySummary.objects.filter(student__industry_supervisor=user.industry_profile)
         elif user.role == 'ACADEMIC':
-            return WeeklySummary.objects.filter(student__institution=user.academic_profile.institution)
+            return filter_for_academic(WeeklySummary.objects.all(), user.academic_profile)
         return WeeklySummary.objects.none()
 
 
@@ -135,7 +173,7 @@ class AcademicGradingView(generics.UpdateAPIView):
     permission_classes = [IsAcademicSupervisor]
 
     def get_queryset(self):
-        return WeeklySummary.objects.filter(student__institution=self.request.user.academic_profile.institution)
+        return filter_for_academic(WeeklySummary.objects.all(), self.request.user.academic_profile)
 
     def perform_update(self, serializer):
         instance = serializer.save()
@@ -175,15 +213,17 @@ class DashboardStatsView(generics.GenericAPIView):
         elif user.role == 'ACADEMIC':
             profile = user.academic_profile
             students = StudentProfile.objects.filter(institution=profile.institution)
+            assigned_state = (profile.assigned_state or '').strip()
+            if assigned_state:
+                students = students.filter(state=assigned_state)
+            summaries = filter_for_academic(WeeklySummary.objects.all(), profile)
             data = {
                 "total_students": students.count(),
-                "pending_reviews": WeeklySummary.objects.filter(
-                    student__institution=profile.institution,
+                "pending_reviews": summaries.filter(
                     is_endorsed_by_industry=True,
                     is_reviewed_by_academic=False
                 ).count(),
-                "completed_reviews": WeeklySummary.objects.filter(
-                    student__institution=profile.institution,
+                "completed_reviews": summaries.filter(
                     is_reviewed_by_academic=True
                 ).count(),
                 "scheduled_visits": Visit.objects.filter(
@@ -215,7 +255,7 @@ class MilestoneViewSet(viewsets.ModelViewSet):
         elif user.role == 'INDUSTRY':
             qs = Milestone.objects.filter(student__industry_supervisor=user.industry_profile)
         elif user.role == 'ACADEMIC':
-            qs = Milestone.objects.filter(student__institution=user.academic_profile.institution)
+            qs = filter_for_academic(Milestone.objects.all(), user.academic_profile)
         student_id = self.request.query_params.get('student')
         if student_id:
             qs = qs.filter(student_id=student_id)

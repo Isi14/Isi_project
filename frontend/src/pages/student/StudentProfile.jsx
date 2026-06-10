@@ -168,6 +168,7 @@ const StudentProfile = () => {
          <DetailCard icon={Briefcase} label="Host Organization" title={studentProfile.company_name || "Syncing Placement..."} desc="Official SIWES Partner" />
          <DetailCard icon={LayoutGrid} label="Work Department" title={studentProfile.department || "Core Technical"} desc="Assigned Unit" />
          <DetailCard icon={User} label="Reporting Supervisor" title={studentProfile.industry_supervisor_name || "Awaiting Assignment"} desc="Industry Mentor" />
+         <DetailCard icon={MapPin} label="State of Placement" title={studentProfile.state || "Not specified"} desc="Regional Location" />
       </InfoSection>
 
       <InfoSection title="Academic Information">

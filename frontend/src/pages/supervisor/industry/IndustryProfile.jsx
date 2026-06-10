@@ -161,6 +161,7 @@ const IndustryProfile = () => {
         <DetailCard icon={Building2} label="Company" title={profile.company_name || 'Not set'} desc="Host Organization" />
         <DetailCard icon={Hash} label="Supervisor ID" title={profile.supervisor_id || 'Unassigned'} desc="Internal Identifier" />
         <DetailCard icon={MapPin} label="Address" title={profile.company_address || 'Not provided'} desc="Office Location" />
+        <DetailCard icon={MapPin} label="State" title={profile.state || 'Not specified'} desc="Operating Region" />
       </InfoSection>
 
       <InfoSection title="Account">

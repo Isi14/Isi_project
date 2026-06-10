@@ -62,6 +62,11 @@ const AcademicStudentCard = ({ student, idx, onAudit }) => {
                     {student.company_name}
                   </div>
                 )}
+                {student.state && (
+                  <div className="flex items-center gap-1.5 px-2 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-black uppercase tracking-widest rounded whitespace-nowrap">
+                    {student.state}
+                  </div>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-5 sm:min-w-[140px] pt-1 md:pt-0">

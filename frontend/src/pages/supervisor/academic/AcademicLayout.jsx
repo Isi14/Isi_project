@@ -9,6 +9,7 @@ import {
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import Avatar from '@/components/Avatar';
+import NotificationBell from '@/components/NotificationBell';
 
 const AcademicLayout = () => {
   const location = useLocation();
@@ -108,10 +109,7 @@ const AcademicLayout = () => {
                Log Visits
             </button>
             <div className="h-4 w-px bg-slate-200 mx-1" />
-            <button className="relative p-2.5 text-slate-400 hover:text-indigo-600 transition-colors bg-white border border-slate-200 rounded-lg">
-               <Bell className="w-5 h-5" strokeWidth={2.5} />
-               <span className="absolute top-2 right-2 w-2 h-2 bg-indigo-600 rounded-full border-2 border-white ring-2 ring-indigo-100"></span>
-            </button>
+            <NotificationBell />
           </div>
         </header>
 

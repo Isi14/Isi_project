@@ -76,6 +76,15 @@ const AddWeeklySummaryModal = ({ isOpen, onClose }) => {
       setError('Week number and date range are required.');
       return;
     }
+    const today = new Date().toISOString().split('T')[0];
+    if (formData.start_date > today) {
+      setError('The week cannot start in the future.');
+      return;
+    }
+    if (formData.end_date < formData.start_date) {
+      setError('End date cannot be before the start date.');
+      return;
+    }
     mutation.mutate(formData);
   };
 
@@ -149,9 +158,10 @@ const AddWeeklySummaryModal = ({ isOpen, onClose }) => {
                         Weekly Period
                      </label>
                      <div className="flex items-center gap-4">
-                        <input 
+                        <input
                            type="date"
                            required
+                           max={new Date().toISOString().split('T')[0]}
                            value={formData.start_date}
                            onChange={(e) => setFormData({...formData, start_date: e.target.value})}
                            className="flex-1 px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-[11px] font-black uppercase tracking-widest focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-500 outline-none transition-all antialiased"

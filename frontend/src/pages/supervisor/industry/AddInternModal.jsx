@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, UserPlus, Loader2, AlertCircle, CheckCircle2, Hash } from 'lucide-react';
 import api from '@/lib/api';

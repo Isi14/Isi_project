@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Award, Loader2, AlertCircle, CheckCircle2, MessageSquare, Hash } from 'lucide-react';
 import api from '@/lib/api';
@@ -13,17 +13,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
  */
 const GradingModal = ({ isOpen, onClose, target }) => {
   const queryClient = useQueryClient();
-  const [score, setScore] = useState('');
-  const [comment, setComment] = useState('');
+  const [score, setScore] = useState(target?.academic_score || '');
+  const [comment, setComment] = useState(target?.academic_comment || '');
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    if (isOpen) {
-      setScore(target?.academic_score || '');
-      setComment(target?.academic_comment || '');
-      setError('');
-    }
-  }, [isOpen, target]);
 
   const mutation = useMutation({
     mutationFn: async () => {

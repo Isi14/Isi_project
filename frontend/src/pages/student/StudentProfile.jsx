@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Settings, User, GraduationCap, Building2, MapPin,
   Mail, Lock, Bell, LogOut, Briefcase, HelpCircle,

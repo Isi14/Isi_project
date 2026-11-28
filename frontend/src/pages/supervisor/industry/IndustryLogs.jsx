@@ -103,6 +103,7 @@ const LogReviewCard = ({ studentName, studentImage, date, content, status, idx, 
 
 const IndustryLogs = () => {
   const [activeFilter, setActiveFilter] = useState('Pending');
+  const [currentTime] = useState(() => Date.now());
   const [endorsementTarget, setEndorsementTarget] = useState(null);
 
   const { data, isLoading } = useQuery({
@@ -115,7 +116,7 @@ const IndustryLogs = () => {
 
   const logs = useMemo(() => {
     const all = data || [];
-    const now = Date.now();
+    const now = currentTime;
     if (activeFilter === 'Pending') return all.filter(l => !l.is_endorsed_by_industry);
     if (activeFilter === 'Approved') return all.filter(l => l.is_endorsed_by_industry);
     if (activeFilter === 'Urgent Alerts') {
@@ -126,7 +127,7 @@ const IndustryLogs = () => {
       });
     }
     return all;
-  }, [data, activeFilter]);
+  }, [data, activeFilter, currentTime]);
 
   const filters = ['Pending', 'Approved', 'All Sessions', 'Urgent Alerts'];
 

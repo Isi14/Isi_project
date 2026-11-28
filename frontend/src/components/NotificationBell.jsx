@@ -16,7 +16,7 @@ const timeAgo = (iso) => {
   return new Date(iso).toLocaleDateString();
 };
 
-const NotificationBell = ({ accent = 'indigo' }) => {
+const NotificationBell = () => {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const navigate = useNavigate();

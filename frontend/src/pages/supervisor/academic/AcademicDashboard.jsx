@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { 
   Users, BookOpen, Clock, CheckCircle2, 
   Search, Filter, ChevronRight, Activity,
@@ -8,7 +8,7 @@ import {
   UserPlus, FileText, AlertCircle
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Link } from 'react-router-dom';
+
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import Avatar from '@/components/Avatar';
@@ -42,7 +42,7 @@ const AcademicMetric = ({ title, value, detail, color, icon: Icon, isLoading }) 
   </div>
 );
 
-const StudentActivityCard = ({ name, image, matric, week, progress, status, statusColor, lastLog, placement, idx, onGrade }) => (
+const StudentActivityCard = ({ name, image, matric, week, progress, placement, idx, onGrade }) => (
   <motion.div
     initial={{ opacity: 0, x: -10 }}
     animate={{ opacity: 1, x: 0 }}
@@ -193,7 +193,7 @@ const AcademicDashboard = () => {
          </div>
       </section>
 
-      <GradingModal isOpen={!!gradingTarget} target={gradingTarget} onClose={() => setGradingTarget(null)} />
+      <GradingModal key={gradingTarget?.id ?? 'closed'} isOpen={!!gradingTarget} target={gradingTarget} onClose={() => setGradingTarget(null)} />
     </div>
   );
 };

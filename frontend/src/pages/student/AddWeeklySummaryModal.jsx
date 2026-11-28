@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, Plus, Calendar, FileText, 
@@ -7,7 +7,7 @@ import {
   Hash, ArrowRight, ClipboardList
 } from 'lucide-react';
 import api from '@/lib/api';
-import { cn } from '@/lib/utils';
+
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 const AddWeeklySummaryModal = ({ isOpen, onClose }) => {

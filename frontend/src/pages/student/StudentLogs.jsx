@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Plus, Search, Calendar, FileText, CheckCircle2, AlertCircle,
@@ -159,8 +159,8 @@ const StudentLogs = () => {
     },
   });
 
-  const dailyEntries = dailyData || [];
-  const weeklySummaries = weeklyData || [];
+  const dailyEntries = useMemo(() => dailyData || [], [dailyData]);
+  const weeklySummaries = useMemo(() => weeklyData || [], [weeklyData]);
 
   const filteredDaily = useMemo(() => {
     let list = dailyEntries;

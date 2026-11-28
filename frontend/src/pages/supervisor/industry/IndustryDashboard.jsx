@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Users, ClipboardCheck, ClipboardList,
@@ -9,7 +9,7 @@ import {
   Loader2, AlertCircle
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Link } from 'react-router-dom';
+
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import Avatar from '@/components/Avatar';
@@ -36,7 +36,7 @@ const MetricCard = ({ icon: Icon, title, value, color, detail, isLoading }) => (
   </div>
 );
 
-const PendingReviewCard = ({ name, week, course, matric, image, idx, onReview }) => (
+const PendingReviewCard = ({ name, week, course, image, idx, onReview }) => (
   <motion.div 
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
@@ -186,7 +186,7 @@ const IndustryDashboard = () => {
       </div>
 
       <AddInternModal isOpen={showAddModal} onClose={() => setShowAddModal(false)} />
-      <EndorsementModal isOpen={!!endorsementTarget} target={endorsementTarget} onClose={() => setEndorsementTarget(null)} />
+      <EndorsementModal key={endorsementTarget ? `${endorsementTarget.kind}-${endorsementTarget.id}` : 'closed'} isOpen={!!endorsementTarget} target={endorsementTarget} onClose={() => setEndorsementTarget(null)} />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Search, ChevronRight, Calendar, ExternalLink, UserPlus, Loader2
@@ -84,7 +84,7 @@ const IndustryStudents = () => {
     },
   });
 
-  const students = data || [];
+  const students = useMemo(() => data || [], [data]);
 
   const filtered = useMemo(() => {
     let list = students;

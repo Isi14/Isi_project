@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Search, ClipboardList, Loader2, Award,
@@ -92,7 +92,7 @@ const AcademicLogs = () => {
     },
   });
 
-  const summaries = data || [];
+  const summaries = useMemo(() => data || [], [data]);
 
   const filtered = useMemo(() => {
     let list = summaries;

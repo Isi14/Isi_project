@@ -269,6 +269,11 @@ class VisitViewSet(viewsets.ModelViewSet):
     serializer_class = VisitSerializer
     permission_classes = [permissions.IsAuthenticated]
 
+    def get_permissions(self):
+        if self.request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+            return [IsAcademicSupervisor()]
+        return [permissions.IsAuthenticated()]
+
     def get_queryset(self):
         user = self.request.user
         if user.role == 'ACADEMIC':

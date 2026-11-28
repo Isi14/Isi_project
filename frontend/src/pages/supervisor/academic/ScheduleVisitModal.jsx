@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plane, Loader2, AlertCircle, CheckCircle2, MapPin, Calendar, Hash } from 'lucide-react';
 import api from '@/lib/api';
@@ -20,16 +20,6 @@ const ScheduleVisitModal = ({ isOpen, onClose }) => {
     },
     enabled: isOpen,
   });
-
-  useEffect(() => {
-    if (isOpen) {
-      setStudentId('');
-      setDate('');
-      setLocation('');
-      setDistance('');
-      setError('');
-    }
-  }, [isOpen]);
 
   const mutation = useMutation({
     mutationFn: async () => {

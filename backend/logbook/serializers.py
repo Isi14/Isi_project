@@ -3,6 +3,34 @@ from rest_framework import serializers
 from .models import DailyEntry, WeeklySummary, Milestone, Visit, Notification
 from rest_framework.validators import UniqueTogetherValidator
 
+
+def validate_student_access(user, student):
+    """Prevent API writes that attach a record to a student outside the caller's scope."""
+    if not user or not user.is_authenticated:
+        raise serializers.ValidationError("Authentication is required.")
+    if user.is_superuser or user.role == "ADMIN":
+        return student
+    if user.role == "STUDENT":
+        allowed = student.user_id == user.pk
+    elif user.role == "INDUSTRY":
+        profile = getattr(user, "industry_profile", None)
+        allowed = profile is not None and student.industry_supervisor_id == profile.pk
+    elif user.role == "ACADEMIC":
+        profile = getattr(user, "academic_profile", None)
+        assigned_state = (profile.assigned_state or "").strip() if profile else ""
+        allowed = (
+            profile is not None
+            and student.institution == profile.institution
+            and (not assigned_state or student.state == assigned_state)
+        )
+    else:
+        allowed = False
+    if not allowed:
+        raise serializers.ValidationError(
+            "You are not allowed to create or assign records for this student."
+        )
+    return student
+
 class CurrentStudentProfileDefault:
     requires_context = True
     def __call__(self, serializer_field):
@@ -102,6 +130,9 @@ class MilestoneSerializer(serializers.ModelSerializer):
         fields = '__all__'
         read_only_fields = ['id', 'created_at', 'student_name']
 
+    def validate_student(self, student):
+        return validate_student_access(self.context["request"].user, student)
+
 
 class VisitSerializer(serializers.ModelSerializer):
     student_name = serializers.CharField(source='student.full_name', read_only=True)
@@ -120,6 +151,9 @@ class VisitSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id', 'created_at', 'supervisor', 'student_name', 'student_matric',
                             'student_company', 'student_company_address', 'supervisor_name']
+
+    def validate_student(self, student):
+        return validate_student_access(self.context["request"].user, student)
 
 
 class NotificationSerializer(serializers.ModelSerializer):

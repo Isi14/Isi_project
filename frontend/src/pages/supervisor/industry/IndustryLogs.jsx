@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { 
   ClipboardList, Search, Filter, 
   MessageSquare, UserCircle, CheckCircle2,
@@ -8,7 +8,7 @@ import {
   Check, X, FileText, Loader2, Activity
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
+
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import Avatar from '@/components/Avatar';
@@ -103,6 +103,7 @@ const LogReviewCard = ({ studentName, studentImage, date, content, status, idx, 
 
 const IndustryLogs = () => {
   const [activeFilter, setActiveFilter] = useState('Pending');
+  const [currentTime] = useState(() => Date.now());
   const [endorsementTarget, setEndorsementTarget] = useState(null);
 
   const { data, isLoading } = useQuery({
@@ -115,7 +116,7 @@ const IndustryLogs = () => {
 
   const logs = useMemo(() => {
     const all = data || [];
-    const now = Date.now();
+    const now = currentTime;
     if (activeFilter === 'Pending') return all.filter(l => !l.is_endorsed_by_industry);
     if (activeFilter === 'Approved') return all.filter(l => l.is_endorsed_by_industry);
     if (activeFilter === 'Urgent Alerts') {
@@ -126,7 +127,7 @@ const IndustryLogs = () => {
       });
     }
     return all;
-  }, [data, activeFilter]);
+  }, [data, activeFilter, currentTime]);
 
   const filters = ['Pending', 'Approved', 'All Sessions', 'Urgent Alerts'];
 
@@ -191,7 +192,7 @@ const IndustryLogs = () => {
          )}
       </div>
 
-      <EndorsementModal isOpen={!!endorsementTarget} target={endorsementTarget} onClose={() => setEndorsementTarget(null)} />
+      <EndorsementModal key={endorsementTarget ? `${endorsementTarget.kind}-${endorsementTarget.id}` : 'closed'} isOpen={!!endorsementTarget} target={endorsementTarget} onClose={() => setEndorsementTarget(null)} />
     </div>
   );
 };

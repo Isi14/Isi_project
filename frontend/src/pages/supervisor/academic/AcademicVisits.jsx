@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Plane, MapPin, Search, Calendar, ShieldCheck,
@@ -109,7 +109,7 @@ const AcademicVisits = () => {
     },
   });
 
-  const visits = data || [];
+  const visits = useMemo(() => data || [], [data]);
   const filtered = useMemo(() => {
     let list = visits;
     if (activeFilter === 'Scheduled') list = list.filter(v => v.status === 'SCHEDULED');
@@ -193,7 +193,7 @@ const AcademicVisits = () => {
         )}
       </div>
 
-      <ScheduleVisitModal isOpen={showSchedule} onClose={() => setShowSchedule(false)} />
+      <ScheduleVisitModal key={showSchedule ? 'open' : 'closed'} isOpen={showSchedule} onClose={() => setShowSchedule(false)} />
     </div>
   );
 };

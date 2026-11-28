@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { motion } from 'framer-motion';
 import { 
   CheckCircle2, Clock, Calendar, 
@@ -80,15 +80,6 @@ const StudentDashboard = () => {
       const response = await api.get('/logbook/daily-entries/');
       const data = response.data.results || response.data;
       return Array.isArray(data) ? data.slice(0, 3) : [];
-    }
-  });
-
-  const { data: milestones, isLoading: milestonesLoading } = useQuery({
-    queryKey: ['upcoming-milestones'],
-    queryFn: async () => {
-      const response = await api.get('/logbook/milestones/');
-      const data = response.data.results || response.data;
-      return Array.isArray(data) ? data.filter(m => !m.is_completed).slice(0, 3) : [];
     }
   });
 

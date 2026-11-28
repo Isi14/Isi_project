@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Lock, LogIn, ChevronRight, User, GraduationCap, Building2, HelpCircle, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Lock, ChevronRight, User, GraduationCap, Building2, HelpCircle, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '@/lib/api';

@@ -193,7 +193,7 @@ const AcademicVisits = () => {
         )}
       </div>
 
-      <ScheduleVisitModal isOpen={showSchedule} onClose={() => setShowSchedule(false)} />
+      <ScheduleVisitModal key={showSchedule ? 'open' : 'closed'} isOpen={showSchedule} onClose={() => setShowSchedule(false)} />
     </div>
   );
 };

@@ -17,6 +17,6 @@ This document is a preparation checklist, not a security certification.
 7. Review JWT lifetime, refresh handling and browser token storage.
 8. Validate upload content, size and storage permissions.
 9. Use a production database, backups, monitoring and least-privilege credentials.
-10. Run Django deployment checks and dependency vulnerability checks.
+10. Run Django deployment checks and dependency vulnerability checks. The current frontend lockfile produced an npm audit summary of 16 vulnerabilities (1 low, 3 moderate and 12 high) during CI dependency installation; review `npm audit` and apply compatible updates before any public deployment.
 
 Never commit credentials, production databases, user records or private keys. If a secret is exposed, rotate it; removing it from the latest commit is not enough.

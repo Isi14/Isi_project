@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Users, ClipboardCheck, ClipboardList,
@@ -9,7 +9,7 @@ import {
   Loader2, AlertCircle
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Link } from 'react-router-dom';
+
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import Avatar from '@/components/Avatar';

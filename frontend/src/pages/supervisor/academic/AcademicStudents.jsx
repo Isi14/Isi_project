@@ -10,9 +10,9 @@ import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import Avatar from '@/components/Avatar';
 
-const formatRelative = (iso) => {
+const formatRelative = (iso, now) => {
   if (!iso) return 'No submissions yet';
-  const diffMs = Date.now() - new Date(iso).getTime();
+  const diffMs = now - new Date(iso).getTime();
   const days = Math.floor(diffMs / 86400000);
   if (days <= 0) return 'Today';
   if (days === 1) return 'Yesterday';
@@ -20,9 +20,9 @@ const formatRelative = (iso) => {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 };
 
-const deriveStatus = (s) => {
+const deriveStatus = (s, now) => {
   if (!s.last_log_date) return { label: 'INACTIVE', color: 'text-rose-500 bg-rose-50 border-rose-100' };
-  const days = (Date.now() - new Date(s.last_log_date).getTime()) / 86400000;
+  const days = (now - new Date(s.last_log_date).getTime()) / 86400000;
   if (days > 3) return { label: 'CRITICAL ATTENDANCE', color: 'text-rose-500 bg-rose-50 border-rose-100' };
   if (s.endorsed_weeks > 0 && s.reviewed_weeks < s.endorsed_weeks) {
     return { label: 'NEEDS REVIEW', color: 'text-amber-600 bg-amber-50 border-amber-100' };
@@ -31,8 +31,8 @@ const deriveStatus = (s) => {
   return { label: 'ACTIVE', color: 'text-indigo-600 bg-indigo-50 border-indigo-100' };
 };
 
-const AcademicStudentCard = ({ student, idx, onAudit }) => {
-  const status = deriveStatus(student);
+const AcademicStudentCard = ({ student, idx, onAudit, currentTime }) => {
+  const status = deriveStatus(student, currentTime);
   return (
     <motion.div
       initial={{ opacity: 0, x: -10 }}
@@ -85,7 +85,7 @@ const AcademicStudentCard = ({ student, idx, onAudit }) => {
         <div className="flex items-center gap-2">
           <History className="w-3.5 h-3.5 text-slate-400" />
           <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest antialiased">
-            Last log: {formatRelative(student.last_log_date)}
+            Last log: {formatRelative(student.last_log_date, currentTime)}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -120,7 +120,8 @@ const AcademicStudents = () => {
     },
   });
 
-  const students = data || [];
+  const [currentTime] = useState(() => Date.now());
+  const students = useMemo(() => data || [], [data]);
 
   const filtered = useMemo(() => {
     let list = students;
@@ -129,7 +130,7 @@ const AcademicStudents = () => {
     } else if (activeTab === 'Critical Attendance') {
       list = list.filter(s => {
         if (!s.last_log_date) return true;
-        const days = (Date.now() - new Date(s.last_log_date).getTime()) / 86400000;
+        const days = (currentTime - new Date(s.last_log_date).getTime()) / 86400000;
         return days > 3;
       });
     } else if (activeTab === 'Completed') {

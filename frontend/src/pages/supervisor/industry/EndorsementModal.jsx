@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ClipboardCheck, Loader2, AlertCircle, CheckCircle2, MessageSquare } from 'lucide-react';
 import api from '@/lib/api';
@@ -15,13 +15,6 @@ const EndorsementModal = ({ isOpen, onClose, target }) => {
   const queryClient = useQueryClient();
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    if (isOpen) {
-      setComment('');
-      setError('');
-    }
-  }, [isOpen]);
 
   const mutation = useMutation({
     mutationFn: async () => {

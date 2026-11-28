@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Wrench, ShieldAlert, ChevronLeft, ArrowRight } from 'lucide-react';
+
+
+import { Wrench, ChevronLeft, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const FabricationPage = ({ title, desc }) => {

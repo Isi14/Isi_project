@@ -192,7 +192,7 @@ const IndustryLogs = () => {
          )}
       </div>
 
-      <EndorsementModal isOpen={!!endorsementTarget} target={endorsementTarget} onClose={() => setEndorsementTarget(null)} />
+      <EndorsementModal key={endorsementTarget ? `${endorsementTarget.kind}-${endorsementTarget.id}` : 'closed'} isOpen={!!endorsementTarget} target={endorsementTarget} onClose={() => setEndorsementTarget(null)} />
     </div>
   );
 };

@@ -146,7 +146,7 @@ const AcademicStudents = () => {
       );
     }
     return list;
-  }, [students, activeTab, search]);
+  }, [students, activeTab, search, currentTime]);
 
   const handleAudit = (student) => {
     navigate(`/academic/logs?student=${student.id}`);

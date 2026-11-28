@@ -30,6 +30,8 @@ In a second terminal from the repository root:
 
 ```powershell
 cd frontend
+Copy-Item .env.example .env
+# Edit .env only if your Django API is not at http://127.0.0.1:8000/api
 npm ci
 npm run dev
 ```
@@ -37,7 +39,7 @@ npm run dev
 Use the local URL printed by Vite.
 
 ## Environment
-`.env.example` documents the Django variables. Current settings read process environment variables and do not automatically load a `.env` file. Never commit real credentials.
+The root `.env.example` documents Django variables; Django reads process environment variables and does not automatically load a `.env` file. `frontend/.env.example` documents `VITE_API_BASE_URL`; Vite loads the frontend `.env` file automatically. Never commit real credentials.
 
 ## Checks
 Run `python manage.py check` and `python manage.py test` from `backend/`; run `npm run lint` and `npm run build` from `frontend/`.

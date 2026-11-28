@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
 import { 
   Users, BookOpen, User, Plane, 
@@ -7,7 +7,7 @@ import {
   Search, ShieldAlert, FileText, ClipboardList
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Avatar from '@/components/Avatar';
 import NotificationBell from '@/components/NotificationBell';
 

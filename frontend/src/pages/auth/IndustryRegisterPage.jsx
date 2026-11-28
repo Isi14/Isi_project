@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   User, Building2, MapPin, Mail, 
@@ -6,7 +6,7 @@ import {
   Briefcase, Globe, Phone, FileText, Loader2, AlertCircle,
   Lock, Eye, EyeOff
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '@/lib/api';
 import { NG_STATES } from '@/lib/states';

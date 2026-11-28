@@ -1,69 +1,138 @@
 # Electronic Logbook System
 
-A web-based SIWES logbook management application built with Django REST Framework and React. Students record industrial training activities while industry and academic supervisors review progress.
+A full-stack SIWES (Student Industrial Work Experience Scheme) logbook application built with **Django REST Framework** and **React**. It provides a shared workflow for students to record industrial training activities and for industry and academic supervisors to review progress.
 
-> **Status:** The publication branch has passed GitHub Actions: Django system checks and tests, frontend linting and the production build. Manual workflow checks are owner-reported. This is a development/portfolio project, not a production-ready service.
+[![CI](https://github.com/Isi14/Isi_project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Isi14/Isi_project/actions/workflows/ci.yml)
 
-## Features
+## Project overview
 
-- **Students:** registration, dashboard, daily logbook entries, weekly summaries, milestones, tasks (reported in the running local version), and notifications.
-- **Industry supervisors:** assigned-student views, daily-entry review and endorsement.
-- **Academic supervisors:** student review, weekly-summary grading and supervisor visits.
-- **Administrators:** Django Admin at `/admin/`.
+The application is organized around role-based workflows:
 
-**Source-snapshot note:** The backend contains a Milestone model but no dedicated Task model. The reported Task workflow is not represented by this source snapshot.
+| Role | Main workflow |
+|---|---|
+| Student | Register, access a dashboard, create and manage daily entries, submit weekly summaries, track milestones and view notifications. |
+| Industry supervisor | View assigned students and review or endorse daily entries. |
+| Academic supervisor | Review student progress, grade weekly summaries and manage supervisor visits. |
+| Administrator | Manage application users and records through Django Admin. |
 
-## Technology
+**Implementation note:** The backend source currently defines daily entries, weekly summaries, milestones, visits and notifications. The running local version was manually reported to include a task workflow, but this repository snapshot does not contain a dedicated Task model; that workflow is therefore not presented as a confirmed backend capability.
 
-- Backend: Python, Django, Django REST Framework, Simple JWT
-- Frontend: React, Vite, React Router, TanStack Query, Axios
-- Database: SQLite by default
-- API documentation: drf-spectacular (Swagger UI and ReDoc)
+## Technology stack
 
-## Repository layout
+- **Backend:** Python, Django, Django REST Framework, Simple JWT
+- **Frontend:** React, Vite, React Router, TanStack Query, Axios
+- **Database:** SQLite by default
+- **API documentation:** drf-spectacular (Swagger UI and ReDoc)
+- **Automation:** GitHub Actions, ESLint and Django's test runner
+
+## Architecture
 
 ```text
-backend/       Django project, accounts and logbook API
-frontend/      React/Vite application
-docs/          Setup, architecture, testing and security documentation
-requirements.txt
+React + Vite browser application
+          |
+          | HTTP / JSON (JWT authentication)
+          v
+Django REST Framework API
+   | accounts: users and role profiles
+   | logbook: entries, summaries, milestones,
+   |          supervisor visits and notifications
+          |
+          v
+        SQLite
 ```
 
-## Setup
+The frontend communicates with the Django API. Django handles authentication, role information, business operations and persistence. See [Architecture Overview](docs/ARCHITECTURE.md).
 
-See [docs/SETUP.md](docs/SETUP.md). In brief:
+## Repository structure
 
-1. Create a Python virtual environment and install `requirements.txt`.
-2. Set the Django environment variables shown in `.env.example` (Django does not automatically load a .env file).
-3. Run migrations and create an administrator from `backend/`.
-4. Run `npm ci` and `npm run dev` from `frontend/`.
+```text
+backend/                 Django project, accounts and logbook API
+frontend/                React + Vite application
+docs/                    Setup, architecture, testing and security guides
+.github/workflows/       Continuous integration workflow
+requirements.txt         Python dependencies
+.env.example             Django environment-variable example
+```
 
-## API
+## Run locally
 
-The API is grouped under `/api/auth/` and `/api/logbook/`. Key routes include student/supervisor registration, JWT login and refresh, current-user details, daily entries, weekly summaries, milestones, visits and notifications. API documentation is available at `/api/docs/` and `/api/redoc/` when the backend is running.
+**Requirements:** Python 3.12, Node.js and npm.
 
-## Checks
+### 1. Start the backend (Windows PowerShell)
+
+From the repository root:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+$env:DJANGO_SECRET_KEY = "replace-with-a-long-random-local-secret"
+$env:DJANGO_DEBUG = "True"
+$env:DJANGO_ALLOWED_HOSTS = "localhost,127.0.0.1"
+$env:DJANGO_CORS_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+cd backend
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+### 2. Start the frontend
+
+Open a second terminal from the repository root:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The full [Setup Guide](docs/SETUP.md) includes environment and troubleshooting notes.
+
+## API documentation
+
+When the backend is running:
+
+- Swagger UI: `http://127.0.0.1:8000/api/docs/`
+- ReDoc: `http://127.0.0.1:8000/api/redoc/`
+
+API routes are grouped under `/api/auth/` and `/api/logbook/`.
+
+## Quality checks
+
+Run the backend checks from `backend/`:
 
 ```bash
-cd backend && python manage.py check && python manage.py test
-cd ../frontend && npm ci && npm run lint && npm run build
+python manage.py check
+python manage.py test
 ```
 
-GitHub Actions runs these checks on pushes and pull requests. See the repository's Actions tab for the latest result.
+Run frontend checks from `frontend/`:
 
-## Security and limitations
+```bash
+npm ci
+npm run lint
+npm run build
+```
 
-- Set a unique `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False` and production `DJANGO_ALLOWED_HOSTS` before deployment.
-- Rotate the old hardcoded secret if it was ever shared or committed.
-- Review object-level permissions, supervisor account approval, JWT storage, HTTPS, CORS, uploads, backups and production database configuration.
-- The dependency audit currently reports outstanding frontend vulnerabilities; see [docs/SECURITY.md](docs/SECURITY.md).
-- Do not commit credentials, .env files, local databases, uploaded user data or private academic reports.
-- The current automated tests are a starting point; endpoint permission and frontend interaction coverage should be expanded.
+GitHub Actions runs the backend checks, frontend lint and production build on pushes and pull requests. The badge above links to the workflow history. See [Testing Guide](docs/TESTING.md) for the current automated and owner-reported manual test record.
 
-See [docs/SECURITY.md](docs/SECURITY.md).
+## Security and known limitations
+
+This is a **development and portfolio project**, not a production deployment or security certification.
+
+- Configure a unique `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, exact production `DJANGO_ALLOWED_HOSTS`, HTTPS, CSRF and CORS origins before deployment.
+- A previous version of the Django settings contained a hardcoded development secret. Rotate any secret that may have been used; removing it from the latest file does not remove it from Git history.
+- Review the frontend dependency audit findings documented in [Security Review](docs/SECURITY.md).
+- Further object-level authorization tests, supervisor-account approval, JWT storage hardening, upload validation, production database configuration, backups and monitoring remain necessary.
+- Do not commit real credentials, `.env` files, local databases, uploaded user data or private academic documents.
+
+Read [Security Review](docs/SECURITY.md) before deploying.
 
 ## Author
 
-**Okupa Isidahome Osagie** — Computer Science, Benson Idahosa University.
+**Okupa Isidahome Osagie**  
+Computer Science graduate, Benson Idahosa University.
 
-Individual SIWES logbook management project.
+Built as an individual SIWES logbook management project.

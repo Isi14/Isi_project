@@ -1,11 +1,13 @@
 # Testing Guide and Current Test Record
 
 ## Automated checks
-The project owner reports successful execution of:
-- Django automated tests (`python manage.py test`).
-- Frontend production build (`npm run build`).
+The latest GitHub Actions run on the publication branch completed successfully:
+- Django system check.
+- Django automated tests.
+- Frontend ESLint.
+- Frontend production build.
 
-The owner also reports successful manual lint/build checks and the functional workflows below. These results are owner-reported; the current GitHub Actions workflow still needs to run on GitHub after publication.
+The project owner also reports successful manual browser tests documented below. Those browser tests are owner-reported; CI does not reproduce the full manual workflow.
 
 The included Django tests cover selected model behaviour: default and supervisor roles, one-to-one profile links, daily-entry creation and date uniqueness, weekly-summary review defaults, milestone completion defaults and notification read defaults.
 
@@ -20,7 +22,7 @@ The project owner reported successful local browser tests for:
 - Django Admin login, user inspection and reported management of logbook-related records.
 
 ## Source snapshot qualifications
-The inspected backend source defines a Milestone model but no dedicated Task model. Its custom Admin registrations explicitly cover DailyEntry and WeeklySummary. The owner-reported running application exposed additional task/Admin workflows; reconcile these differences against the exact local version before claiming they are implemented in this repository snapshot.
+The inspected backend source defines a Milestone model but no dedicated Task model. Django Admin now registers the User and three profile models, plus DailyEntry, WeeklySummary, Milestone, Visit and Notification. The reported Task workflow is not represented by a dedicated model in this source snapshot.
 
 ## Recommended next automated tests
 1. Anonymous users cannot access protected endpoints.

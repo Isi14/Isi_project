@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   User, GraduationCap, Building2, MapPin, 
@@ -6,7 +6,7 @@ import {
   BookOpen, Globe, Laptop, Loader2, AlertCircle,
   Briefcase, Mail, Lock
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+
 import { useNavigate, Link } from 'react-router-dom';
 import { authApi } from '@/lib/api';
 import { NG_STATES } from '@/lib/states';

@@ -159,8 +159,8 @@ const StudentLogs = () => {
     },
   });
 
-  const dailyEntries = dailyData || [];
-  const weeklySummaries = weeklyData || [];
+  const dailyEntries = useMemo(() => dailyData || [], [dailyData]);
+  const weeklySummaries = useMemo(() => weeklyData || [], [weeklyData]);
 
   const filteredDaily = useMemo(() => {
     let list = dailyEntries;

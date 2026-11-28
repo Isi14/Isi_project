@@ -193,7 +193,7 @@ const AcademicDashboard = () => {
          </div>
       </section>
 
-      <GradingModal isOpen={!!gradingTarget} target={gradingTarget} onClose={() => setGradingTarget(null)} />
+      <GradingModal key={gradingTarget?.id ?? 'closed'} isOpen={!!gradingTarget} target={gradingTarget} onClose={() => setGradingTarget(null)} />
     </div>
   );
 };

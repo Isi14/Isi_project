@@ -83,15 +83,6 @@ const StudentDashboard = () => {
     }
   });
 
-  const { data: milestones, isLoading: milestonesLoading } = useQuery({
-    queryKey: ['upcoming-milestones'],
-    queryFn: async () => {
-      const response = await api.get('/logbook/milestones/');
-      const data = response.data.results || response.data;
-      return Array.isArray(data) ? data.filter(m => !m.is_completed).slice(0, 3) : [];
-    }
-  });
-
   const { data: visits } = useQuery({
     queryKey: ['student-visits'],
     queryFn: async () => {

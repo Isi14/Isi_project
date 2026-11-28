@@ -92,7 +92,7 @@ const AcademicLogs = () => {
     },
   });
 
-  const summaries = data || [];
+  const summaries = useMemo(() => data || [], [data]);
 
   const filtered = useMemo(() => {
     let list = summaries;

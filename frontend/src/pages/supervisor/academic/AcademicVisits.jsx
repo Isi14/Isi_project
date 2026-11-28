@@ -109,7 +109,7 @@ const AcademicVisits = () => {
     },
   });
 
-  const visits = data || [];
+  const visits = useMemo(() => data || [], [data]);
   const filtered = useMemo(() => {
     let list = visits;
     if (activeFilter === 'Scheduled') list = list.filter(v => v.status === 'SCHEDULED');

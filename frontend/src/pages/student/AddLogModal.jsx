@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, Plus, Calendar, FileText, 
@@ -6,7 +6,7 @@ import {
   Activity
 } from 'lucide-react';
 import api from '@/lib/api';
-import { cn } from '@/lib/utils';
+
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 const AddLogModal = ({ isOpen, onClose }) => {

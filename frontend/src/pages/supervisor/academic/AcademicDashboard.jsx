@@ -42,7 +42,7 @@ const AcademicMetric = ({ title, value, detail, color, icon: Icon, isLoading }) 
   </div>
 );
 
-const StudentActivityCard = ({ name, image, matric, week, progress, status, statusColor, lastLog, placement, idx, onGrade }) => (
+const StudentActivityCard = ({ name, image, matric, week, progress, placement, idx, onGrade }) => (
   <motion.div
     initial={{ opacity: 0, x: -10 }}
     animate={{ opacity: 1, x: 0 }}

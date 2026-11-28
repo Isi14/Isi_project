@@ -2,7 +2,7 @@
 
 A web-based SIWES logbook management application built with Django REST Framework and React. Students record industrial training activities while industry and academic supervisors review progress.
 
-> **Status:** The project owner reports that the Django automated tests and frontend production build completed successfully, in addition to the manual workflow checks documented in [docs/TESTING.md](docs/TESTING.md). This is a development/portfolio project, not a production-ready service.
+> **Status:** The publication branch has passed GitHub Actions: Django system checks and tests, frontend linting and the production build. Manual workflow checks are owner-reported. This is a development/portfolio project, not a production-ready service.
 
 ## Features
 
@@ -11,12 +11,12 @@ A web-based SIWES logbook management application built with Django REST Framewor
 - **Academic supervisors:** student review, weekly-summary grading and supervisor visits.
 - **Administrators:** Django Admin at `/admin/`.
 
-**Source-snapshot note:** The backend snapshot contains a Milestone model but no dedicated Task model. The current custom Django Admin registrations in the inspected source cover DailyEntry and WeeklySummary. The owner reported broader task and Admin workflows in the running local version; reconcile these differences before treating those features as fully represented by this source snapshot.
+**Source-snapshot note:** The backend contains a Milestone model but no dedicated Task model. The reported Task workflow is not represented by this source snapshot.
 
 ## Technology
 
-- Backend: Python, Django 6, Django REST Framework, Simple JWT
-- Frontend: React 19, Vite, React Router, TanStack Query, Axios
+- Backend: Python, Django, Django REST Framework, Simple JWT
+- Frontend: React, Vite, React Router, TanStack Query, Axios
 - Database: SQLite by default
 - API documentation: drf-spectacular (Swagger UI and ReDoc)
 
@@ -34,7 +34,7 @@ requirements.txt
 See [docs/SETUP.md](docs/SETUP.md). In brief:
 
 1. Create a Python virtual environment and install `requirements.txt`.
-2. Set the Django environment variables shown in `.env.example` (the settings do not automatically load a .env file).
+2. Set the Django environment variables shown in `.env.example` (Django does not automatically load a .env file).
 3. Run migrations and create an administrator from `backend/`.
 4. Run `npm ci` and `npm run dev` from `frontend/`.
 
@@ -49,13 +49,14 @@ cd backend && python manage.py check && python manage.py test
 cd ../frontend && npm ci && npm run lint && npm run build
 ```
 
-The project includes a GitHub Actions workflow to run these checks on pushes and pull requests. A local success report does not imply that the GitHub Actions workflow has run; check the Actions tab after the branch is pushed.
+GitHub Actions runs these checks on pushes and pull requests. See the repository's Actions tab for the latest result.
 
 ## Security and limitations
 
 - Set a unique `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False` and production `DJANGO_ALLOWED_HOSTS` before deployment.
 - Rotate the old hardcoded secret if it was ever shared or committed.
 - Review object-level permissions, supervisor account approval, JWT storage, HTTPS, CORS, uploads, backups and production database configuration.
+- The dependency audit currently reports outstanding frontend vulnerabilities; see [docs/SECURITY.md](docs/SECURITY.md).
 - Do not commit credentials, .env files, local databases, uploaded user data or private academic reports.
 - The current automated tests are a starting point; endpoint permission and frontend interaction coverage should be expanded.
 

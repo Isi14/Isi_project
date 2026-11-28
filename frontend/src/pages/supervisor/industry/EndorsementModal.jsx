@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ClipboardCheck, Loader2, AlertCircle, CheckCircle2, MessageSquare } from 'lucide-react';
 import api from '@/lib/api';

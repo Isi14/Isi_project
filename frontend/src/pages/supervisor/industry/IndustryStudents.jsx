@@ -84,7 +84,7 @@ const IndustryStudents = () => {
     },
   });
 
-  const students = data || [];
+  const students = useMemo(() => data || [], [data]);
 
   const filtered = useMemo(() => {
     let list = students;

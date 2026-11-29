@@ -136,3 +136,13 @@ Read [Security Review](docs/SECURITY.md) before deploying.
 Computer Science graduate, Benson Idahosa University.
 
 Built as an individual SIWES logbook management project.
+
+
+## Technical portfolio extensions
+
+Two additional learning projects are available in [`portfolio/`](portfolio/README.md):
+
+- [Student Academic Performance Analysis](portfolio/data-science/README.md) — a Python exploratory analysis using clearly labelled synthetic data.
+- [Linux Authentication Log Analyser](portfolio/cybersecurity/README.md) — an offline defensive log-review utility with fabricated sample events.
+
+These are portfolio demonstrations, not production systems or research findings. Each project includes its own setup instructions and tests.

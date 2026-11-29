@@ -32,11 +32,28 @@ jobs:
         working-directory: portfolio/data-science
         run: python -m unittest discover -s tests -v
 
+      - name: Run data science analysis and SQL workflow
+        working-directory: portfolio/data-science
+        run: |
+          python analyze.py
+          python sql_analysis.py
+
       - name: Test cybersecurity project
         working-directory: portfolio/cybersecurity
         run: python -m unittest discover -s tests -v
+
+      - name: Run cybersecurity sample-log demonstration
+        working-directory: portfolio/cybersecurity
+        run: python analyzer.py sample_auth.log --threshold 3
 
       - name: Check Python syntax
         run: |
           python -m compileall -q portfolio/data-science
           python -m compileall -q portfolio/cybersecurity
+
+      - name: Upload generated data-analysis chart
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-performance-analysis-chart
+          path: portfolio/data-science/outputs/score_distribution.png
+          if-no-files-found: error

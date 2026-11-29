@@ -4,7 +4,7 @@ This folder contains three projects prepared to demonstrate practical skills rel
 
 ## Projects
 
-1. **Electronic Logbook System** — the existing full-stack SIWES application in the repository root. See the [case study](software-engineering/CASE_STUDY.md), main README and `docs/`.
+1. **Electronic Logbook System — Software Engineering** — the full-stack SIWES application. Start with the [project README](software-engineering/README.md), then see the [case study](software-engineering/CASE_STUDY.md) and [security action plan](software-engineering/SECURITY_ACTION_PLAN.md).
 2. **Student Performance Data Analysis** — a reproducible Python analysis using a clearly labelled synthetic dataset. It demonstrates data loading, cleaning, descriptive statistics, visualisation and interpretation.
 3. **Linux Authentication Log Analyser** — a defensive Python utility that parses sample authentication events, counts failed logins and flags repeated failures for review.
 

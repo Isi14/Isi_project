@@ -6,6 +6,7 @@ A beginner-friendly, reproducible data-analysis project using Python. It explore
 
 - Load a CSV dataset and validate its structure.
 - Check missing values and data types.
+- Load the CSV into SQLite and run SQL aggregation queries.
 - Calculate descriptive statistics and grouped summaries.
 - Explore relationships between numeric variables.
 - Produce a chart and communicate limitations.
@@ -33,12 +34,13 @@ pip install -r requirements.txt
 python analyze.py
 ```
 
-The script prints a summary and writes `outputs/score_distribution.png`.
+The script prints a summary and writes `outputs/score_distribution.png`. Run `python sql_analysis.py` to load the CSV into an in-memory SQLite database and execute the example SQL analysis. The standalone queries are also documented in `sql/queries.sql`.
 
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -v
+python sql_analysis.py
 ```
 
 ## Interpretation

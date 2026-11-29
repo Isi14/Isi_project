@@ -1,0 +1,42 @@
+name: Portfolio project checks
+
+on:
+  push:
+    paths:
+      - "portfolio/**"
+      - ".github/workflows/portfolio-tests.yml"
+  pull_request:
+    paths:
+      - "portfolio/**"
+      - ".github/workflows/portfolio-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  python-projects:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: portfolio/data-science/requirements.txt
+
+      - name: Install data science dependencies
+        run: python -m pip install -r portfolio/data-science/requirements.txt
+
+      - name: Test data science project
+        working-directory: portfolio/data-science
+        run: python -m unittest discover -s tests -v
+
+      - name: Test cybersecurity project
+        working-directory: portfolio/cybersecurity
+        run: python -m unittest discover -s tests -v
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q portfolio/data-science
+          python -m compileall -q portfolio/cybersecurity

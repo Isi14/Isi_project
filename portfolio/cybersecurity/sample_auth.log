@@ -1,0 +1,6 @@
+Nov 20 10:01:02 lab sshd[1001]: Failed password for invalid user admin from 192.0.2.10 port 50111 ssh2
+Nov 20 10:01:08 lab sshd[1002]: Failed password for invalid user admin from 192.0.2.10 port 50112 ssh2
+Nov 20 10:01:15 lab sshd[1003]: Failed password for test from 192.0.2.10 port 50113 ssh2
+Nov 20 10:03:10 lab sshd[1004]: Failed password for student from 198.51.100.22 port 50114 ssh2
+Nov 20 10:04:20 lab sshd[1005]: Accepted password for student from 198.51.100.22 port 50115 ssh2
+Nov 20 10:05:30 lab sshd[1006]: Failed password for invalid user guest from 203.0.113.7 port 50116 ssh2

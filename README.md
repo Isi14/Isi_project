@@ -46,12 +46,17 @@ The frontend communicates with the Django API. Django handles authentication, ro
 ## Repository structure
 
 ```text
-backend/                 Django project, accounts and logbook API
-frontend/                React + Vite application
-docs/                    Setup, architecture, testing and security guides
-.github/workflows/       Continuous integration workflow
-requirements.txt         Python dependencies
-.env.example             Django environment-variable example
+backend/                         Django project, accounts and logbook API
+frontend/                        React + Vite application
+docs/                            Setup, architecture, testing and security guides
+portfolio/
+  software-engineering/          Main application case study and security action plan
+  data-science/                  Synthetic student-performance analysis
+  cybersecurity/                 Offline authentication-log analyser
+.github/workflows/               Continuous integration workflows
+requirements.txt                 Python dependencies
+.env.example                     Django environment-variable example
+README.md                         Project overview and setup
 ```
 
 ## Run locally
@@ -137,12 +142,12 @@ Computer Science graduate, Benson Idahosa University.
 
 Built as an individual SIWES logbook management project.
 
-
 ## Technical portfolio extensions
 
-Two additional learning projects are available in [`portfolio/`](portfolio/README.md):
+The [technical portfolio](portfolio/README.md) contains three complementary projects:
 
-- [Student Academic Performance Analysis](portfolio/data-science/README.md) — a Python exploratory analysis using clearly labelled synthetic data.
-- [Linux Authentication Log Analyser](portfolio/cybersecurity/README.md) — an offline defensive log-review utility with fabricated sample events.
+- [Electronic Logbook System — Software Engineering](portfolio/software-engineering/README.md): full-stack application case study, architecture, testing and security considerations.
+- [Student Academic Performance Analysis — Data Science](portfolio/data-science/README.md): reproducible Python exploratory analysis using clearly labelled synthetic data.
+- [Linux Authentication Log Analyser — Cybersecurity](portfolio/cybersecurity/README.md): offline defensive log-review utility using fabricated sample events.
 
-These are portfolio demonstrations, not production systems or research findings. Each project includes its own setup instructions and tests.
+These are learning and portfolio demonstrations, not production systems or research findings. Each project includes its own scope notes and instructions.
